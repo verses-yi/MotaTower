@@ -12,7 +12,13 @@ A self-contained browser game and floor editor. Open `index.html` directly to st
 6. The page opens in **Play** on Floor 0. Find the yellow key and broken sword, then use the stairs to enter Floor 1. Preview an enemy before fighting; tap its tile again to confirm the shown HP trade. The optional cache uses one key for 25 gold.
 7. Choose **Edit Floor** to change the current floor draft. **Preview draft** plays a copy; **Back to Edit** discards those preview actions. **Back to Play** resumes the paused run. **Start run from draft** (or **Start new run from draft** in Play) explicitly replaces the run with a fresh copy of the saved draft. Edits autosave and **Undo** reverses the last draft edit.
 
-The starter has a guide lobby on Floor 0, a one-tile Floor 1 maze (key door, potion, skeleton, shield, and stairs), and a small linked Floor 2 with a sword.
+The starter has a guide lobby on Floor 0, a one-tile Floor 1 maze (blue key, yellow door, potion, skeleton, shield, and stairs), and a small linked Floor 2 with a sword.
+
+## Item atlas sheets
+
+Optional private item art loads from `assets/items-data.js` when it defines `globalThis.MOTA_ITEM_ATLASES` with base64 `potions`, `book`, `keys`, and `swords` sheets. Keep that private file beside the project for direct `index.html` launch; the editor also accepts each PNG from its **Load PNG** picker. Served installs can provide `assets/potions.png`, `assets/book.png`, `assets/keys.png`, and `assets/swords.png`. Without those files, the editor uses native-size placeholders and the variant palettes remain usable.
+
+Each sheet is cropped on exact 16×16 boundaries: potions 64×16 (red, green, blue, yellow), book 16×16, keys 48×32 (blue, red, green, and gold chest key; transparent cells are omitted), and swords 96×16 (broken, iron, steel, gold, diamond, enchanted). Item variants persist with map objects in autosave and JSON exports. Existing red potion healing, broken sword inventory, and the demo key's current door routing remain unchanged; other potion colors and the gold chest key have no new effects or lock behavior.
 
 ## Built-in floor atlas
 
@@ -42,4 +48,4 @@ For example, from the project folder run:
 python3 -m http.server 8002
 ```
 
-Then open `http://localhost:8002/`. Add or replace the two atlas PNGs in `assets/` and refresh. The editor does not modify image files.
+Then open `http://localhost:8002/`. Add the optional wall and item PNG sheets under `assets/` and refresh. The editor does not modify image files.
