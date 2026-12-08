@@ -1,6 +1,6 @@
 # Tales of Theo: Mota Tower — Floor Designer
 
-A self-contained browser floor editor. Open `index.html` directly to use the built-in 16×16 SVG placeholders; no build or install is needed. Browser autosave works when supported by the browser. Use **Export tower** for a portable JSON copy and **Import tower** to restore one.
+A self-contained browser game and floor editor. Open `index.html` directly to start in Play on Floor 0 with native 16×16 placeholders; no build or install is needed. Browser autosave works when supported by the browser. Use **Export tower** for a portable JSON copy and **Import tower** to restore one.
 
 ## Editing
 
@@ -9,7 +9,8 @@ A self-contained browser floor editor. Open `index.html` directly to use the bui
 3. Choose **Select / move**, then drag an object to an empty walkable tile. You can also click/tap an object and then click/tap its destination.
 4. Select a staircase to edit its destination floor, column, and row; use **Validate tower** to check grid shape, stair links, and the Floor 1 puzzle route.
 5. Load the wall sheet (112×96, 7×6 cells) or floor sheet (128×80, 8×5 cells) with the atlas buttons. Choose a swatch, then click or drag across map tiles. Transparent wall cells are omitted; all 40 floor cells are selectable. Wall variants are solid; floor variants stay walkable. Atlas files can be selected while opening the HTML directly.
-6. Use **Playtest** to try movement and the linked stairs. Playtest runs on a copy, so it does not change the editor draft. **Undo** reverses the last edit.
+6. The page opens in **Play** on Floor 0. Find the yellow key and broken sword, then use the stairs to enter Floor 1. Preview an enemy before fighting; tap its tile again to confirm the shown HP trade. The optional cache uses one key for 25 gold.
+7. Choose **Edit Floor** to change the current floor draft. **Preview draft** plays a copy; **Back to Edit** discards those preview actions. **Back to Play** resumes the paused run. **Start run from draft** (or **Start new run from draft** in Play) explicitly replaces the run with a fresh copy of the saved draft. Edits autosave and **Undo** reverses the last draft edit.
 
 The starter has a guide lobby on Floor 0, a one-tile Floor 1 maze (key door, potion, skeleton, shield, and stairs), and a small linked Floor 2 with a sword.
 
