@@ -8,13 +8,16 @@ A self-contained browser floor editor. Open `index.html` directly to use the bui
 2. Choose a tool, then click a grid tile to paint or place an object.
 3. Choose **Select / move**, then drag an object to an empty walkable tile. You can also click/tap an object and then click/tap its destination.
 4. Select a staircase to edit its destination floor, column, and row; use **Validate tower** to check grid shape, stair links, and the Floor 1 puzzle route.
-5. Use **Playtest** to try movement and the linked stairs. Playtest runs on a copy, so it does not change the editor draft. **Undo** reverses the last edit.
+5. Load the wall sheet (112×96, 7×6 cells) or floor sheet (128×80, 8×5 cells) with the atlas buttons. Choose a swatch, then click or drag across map tiles. Transparent wall cells are omitted; all 40 floor cells are selectable. Wall variants are solid; floor variants stay walkable. Atlas files can be selected while opening the HTML directly.
+6. Use **Playtest** to try movement and the linked stairs. Playtest runs on a copy, so it does not change the editor draft. **Undo** reverses the last edit.
 
 The starter has a guide lobby on Floor 0, a one-tile Floor 1 maze (key door, potion, skeleton, shield, and stairs), and a small linked Floor 2 with a sword.
 
 ## Optional PNG assets
 
-The page uses 16×16 placeholder tiles when opened as a local file. To load custom PNGs, create an `assets/` folder beside `index.html`, put 16×16 PNGs there using these names, and serve the folder over HTTP. Existing art is optional; absent files keep their placeholders.
+The page uses 16×16 placeholder tiles when opened as a local file. Use **Load 16×16 wall PNG** for a 112×96 (7×6) atlas; fully transparent cells are omitted from the swatch palette. Use **Load 16×16 floor PNG** for a 128×80 (8×5) atlas; all 40 cells appear. Each swatch is a sharp 3× preview of its source cell. The chosen atlas cell index is saved with painted map cells and included in tower JSON; the PNG itself is not embedded. Legacy maps without atlas indices still load.
+
+When serving over HTTP, the editor also looks for optional `assets/walls.png` and `assets/floors.png`. The wall atlas remains an external local file and is not embedded in the public repository. The floor atlas can be added as `assets/floors.png` once the project copy is available.
 
 | Tile | Filename |
 | --- | --- |
@@ -34,4 +37,4 @@ For example, from the project folder run:
 python3 -m http.server 8002
 ```
 
-Then open `http://localhost:8002/`. Replace PNGs while keeping the filenames above; refresh to load updated art. The editor does not modify image files.
+Then open `http://localhost:8002/`. Add or replace the two atlas PNGs in `assets/` and refresh. The editor does not modify image files.
