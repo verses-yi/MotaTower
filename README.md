@@ -1,51 +1,28 @@
-# Tales of Theo: Mota Tower — Floor Designer
+# Tales of Theo: Mota Tower
 
-A self-contained browser game and floor editor. Open `index.html` directly to start in Play on Floor 0 with native 16×16 placeholders; no build or install is needed. Browser autosave works when supported by the browser. Use **Export tower** for a portable JSON copy and **Import tower** to restore one.
-
-## Editing
-
-1. Choose a floor from the menu.
-2. Choose a tool, then click a grid tile to paint or place an object.
-3. Choose **Select / move**, then drag an object to an empty walkable tile. You can also click/tap an object and then click/tap its destination.
-4. Select a staircase to edit its destination floor, column, and row; use **Validate tower** to check grid shape, stair links, and the Floor 1 puzzle route.
-5. Load the wall sheet (112×96, 7×6 cells) or floor sheet (128×80, 8×5 cells) with the atlas buttons. Choose a swatch, then click or drag across map tiles. Transparent wall cells are omitted; all 40 floor cells are selectable. Wall variants are solid; floor variants stay walkable. Atlas files can be selected while opening the HTML directly.
-6. The page opens in **Play** on Floor 0. Find the yellow key and broken sword, then use the stairs to enter Floor 1. Preview an enemy before fighting; tap its tile again to confirm the shown HP trade. The optional cache uses one key for 25 gold.
-7. Choose **Edit Floor** to change the current floor draft. **Preview draft** plays a copy; **Back to Edit** discards those preview actions. **Back to Play** resumes the paused run. **Start run from draft** (or **Start new run from draft** in Play) explicitly replaces the run with a fresh copy of the saved draft. Edits autosave and **Undo** reverses the last draft edit.
-
-The starter has a guide lobby on Floor 0, a one-tile Floor 1 maze (blue key, yellow door, potion, skeleton, shield, and stairs), and a small linked Floor 2 with a sword.
-
-## Item atlas sheets
-
-Optional private item art loads from `assets/items-data.js` when it defines `globalThis.MOTA_ITEM_ATLASES` with base64 `potions`, `book`, `keys`, and `swords` sheets. Keep that private file beside the project for direct `index.html` launch; the editor also accepts each PNG from its **Load PNG** picker. Served installs can provide `assets/potions.png`, `assets/book.png`, `assets/keys.png`, and `assets/swords.png`. Without those files, the editor uses native-size placeholders and the variant palettes remain usable.
-
-Each sheet is cropped on exact 16×16 boundaries: potions 64×16 (red, green, blue, yellow), book 16×16, keys 48×32 (blue, red, green, and gold chest key; transparent cells are omitted), and swords 96×16 (broken, iron, steel, gold, diamond, enchanted). Item variants persist with map objects in autosave and JSON exports. Existing red potion healing, broken sword inventory, and the demo key's current door routing remain unchanged; other potion colors and the gold chest key have no new effects or lock behavior.
-
-## Built-in floor atlas
-
-The supplied 40-tile floor atlas is bundled as `assets/floor-atlas-data.js` and loads automatically when `index.html` is opened directly or served over HTTP. It works with the included floor variant indices after reload. You can still use **Load 16×16 floor PNG** to select another atlas; a manual import takes precedence over the built-in atlas for the current session.
-
-## Optional PNG assets
-
-The page uses 16×16 placeholder tiles when opened as a local file. Use **Load 16×16 wall PNG** for a 112×96 (7×6) atlas; fully transparent cells are omitted from the swatch palette. Use **Load 16×16 floor PNG** for a 128×80 (8×5) atlas; all 40 cells appear. Each swatch is a sharp 3× preview of its source cell. The chosen atlas cell index is saved with painted map cells and included in tower JSON; PNG bytes are not embedded in tower JSON. Legacy maps without atlas indices still load.
-
-When serving over HTTP, the editor also looks for an optional `assets/walls.png`; it remains an external local file and is not embedded in the public repository. The bundled floor atlas data is used on both file and HTTP launches. `assets/floors.png` remains a served fallback when the bundled data script is unavailable; use **Load 16×16 floor PNG** to replace the atlas for the current session.
-
-| Tile | Filename |
-| --- | --- |
-| Floor | `floor.png` |
-| Wall | `wall.png` |
-| Theo start | `theo.png` |
-| Guide | `guide.png` |
-| Broken sword | `broken-sword.png` |
-| Stairs up/down | `stairs-up.png`, `stairs-down.png` |
-| Yellow door/key | `door-yellow.png`, `key-yellow.png` |
-| Potion, shield, sword | `potion.png`, `shield.png`, `sword.png` |
-| Slime, skeleton | `slime.png`, `skeleton.png` |
-
-For example, from the project folder run:
+Open `index.html` to play the Stage 1 opening on Floor 0. The local game includes native-size placeholders and works without a build step. If your browser blocks local storage for `file://`, browser autosave is available when served locally:
 
 ```sh
 python3 -m http.server 8002
 ```
 
-Then open `http://localhost:8002/`. Add the optional wall and item PNG sheets under `assets/` and refresh. The editor does not modify image files.
+Then open `http://localhost:8002/`. Existing browser drafts are kept. **Load Stage 1 (Floors 0–13)** appears only when the saved draft does not contain all Stage 1 floors; it asks before replacing that draft. Export a JSON backup first if you need to preserve a different project.
+
+## Play and edit
+
+- Move with arrows/WASD, the direction pad, or an adjacent tile tap. Tap an enemy to read its damage estimate; confirm by stepping toward it again. Red potions heal 8 and blue potions heal 16, up to 240 HP. They are consumed on pickup even when Theo is at full HP.
+- Blue, red, and green keys open only matching doors. A door consumes one matching key; failed attempts consume none. Gold keys open chests only. Opened doors and chests, defeated enemies, and pickups persist during the current run as you use stairs.
+- **Edit Floor** opens the current floor in the saved draft. Play and preview use separate copies. **Preview draft** tests the draft; **Back to Edit** discards preview actions. **Back to Play** resumes the paused run. **Start new run from draft** is an explicit restart.
+- In Edit, use **Select / move** to drag or tap an object and its destination. Stair links, wall and floor atlas cells, item variants, Undo, autosave, JSON import/export, and validation remain available.
+
+## Stage 1 route and balance notes
+
+The playable slice ends after the Floor 13 Stone-Eating Lizard drops the sword fragment. Floors 1–12 carry visible optional reward branches; red and blue potions heal immediately (8 and 16 HP) with a 240 HP cap, and a potion on full HP is consumed for 0 healing. An unlocked shortcut returns Theo to the guide; only the guide restores the broken sword and raises Attack by 2. The intended first-boss route is documented in [DEMO-WALKTHROUGH.md](DEMO-WALKTHROUGH.md), including key budgets and guarded return points. Its 45–75 minute duration is a design estimate, not a measured playtest.
+
+Keys are balanced against locks in the Stage 1 starter: Blue 10 keys / 10 doors, Red 8 / 8, Green 8 / 8, Gold 3 keys / 3 chests. Optional locks and chests are separate decisions; skipping one leaves its key available for a later choice. The walkthrough calls out where spending an optional key changes a later return option.
+
+## Item and placeholder art
+
+The included floor atlas (`assets/floor-atlas-data.js`) contains the exact 40-tile 16×16 floor sheet. The project also supports local 16×16 PNG item atlases through `assets/items-data.js` (`globalThis.MOTA_ITEM_ATLASES`) or per-sheet **Load PNG** pickers. Optional served files are `assets/{potions,book,keys,swords,doors,chests}.png`. The user-uploaded wall sheet stays private; load it with the **Walls atlas** picker when testing it locally.
+
+Temporary placeholders to replace with supplied 16×16 sheets: `floor.png`, `wall.png`, `theo.png`, `guide.png`, `broken-sword.png`, `stairs-up.png`, `stairs-down.png`, `door-yellow.png`, `key-yellow.png`, `potion.png`, `shield.png`, `sword.png`, `slime.png`, `bat.png`, `skeleton.png`, `strong-skeleton.png`, `stone-golem.png`, `stone-eating-lizard.png`, `ruby-whetstone.png`, `steel-plate.png`, `sword-fragment.png`, `return-shortcut.png`, and `chest.png`. The lizard is displayed at 2× native size while occupying one map cell.
