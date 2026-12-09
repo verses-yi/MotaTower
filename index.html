@@ -2,17 +2,107 @@
 <style>
 :root{color-scheme:dark;--ink:#e7edf6;--muted:#adb9cf;--card:#1b2233;--edge:#3a4865;--accent:#f0c170}*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:#111626;color:var(--ink);font:15px system-ui,sans-serif}main{max-width:1100px;margin:auto;padding:22px}h1{margin:0 0 5px;font-size:clamp(22px,4vw,33px)}h2{font-size:16px;margin:3px 0 10px}p{margin:6px 0;color:var(--muted)}small{color:var(--accent);letter-spacing:.13em}button,select,input{font:inherit}button,select,input[type=number]{padding:8px 10px;border:1px solid var(--edge);border-radius:6px;background:#242f47;color:inherit;min-height:38px}button{cursor:pointer}button:hover:not(:disabled),button:focus-visible{border-color:var(--accent)}button:disabled{opacity:.46;cursor:default}.primary,[aria-pressed=true]{background:#594928;border-color:var(--accent)}.bar{display:flex;flex-wrap:wrap;gap:7px;margin:16px 0;align-items:center}.layout{display:grid;grid-template-columns:minmax(155px,205px) minmax(0,1fr) minmax(140px,200px);gap:12px;align-items:start}.play-mode{max-width:768px;padding:20px}.play-mode>small,.play-mode>h1,.play-mode>p,.play-mode #editorToolbar{display:none}.layout.playing{grid-template-columns:192px 528px;gap:8px;align-items:start}.layout.playing #playSidebar{display:flex;grid-column:1;flex-direction:column;gap:5px;width:192px;height:528px;overflow:auto;padding:10px}.layout.playing #toolbox,.layout.playing #detail{display:none}.layout.playing #world{grid-column:2;width:528px;height:528px;padding:0;border:0;background:transparent;position:relative}.layout.playing #world #status{position:absolute;left:0;bottom:0;width:1px;height:1px;min-height:0;overflow:hidden;clip-path:inset(50%)}.layout.playing #board{grid-template-columns:repeat(var(--columns,11),minmax(0,1fr));width:528px;height:528px;margin:0;border:0}.layout.playing .tile{width:100%;height:auto;aspect-ratio:1;font-size:20px}.play-mode .stats-grid{display:grid;grid-template-columns:1fr auto;gap:4px 8px;padding:8px;border:1px solid var(--edge);border-radius:6px;background:#141b29}.play-mode .stats-grid b{color:var(--accent);text-align:right}.key-blue-text{color:#72baff}.key-red-text{color:#ff8a91}.key-green-text{color:#83dfa0}.key-gold-text{color:#f0d06f}.play-mode #playItems{margin:0;padding-left:20px;min-height:1.5em}.play-mode #playItems:empty:after{content:"None yet";color:var(--muted)}.play-mode #howTo,.play-mode .combat-preview,.play-mode #playDraftNote{font-size:12px;line-height:1.35}.play-mode .combat-preview{padding:8px;border:1px solid var(--accent);border-radius:6px;min-height:54px;background:#242338}.play-mode #playSidebar button{width:100%}.layout.playing #dpad{display:none!important}.play-mode #dpad[hidden]{display:none!important}.play-mode #dpad[hidden]{display:none!important}.panel{padding:12px;border:1px solid var(--edge);border-radius:9px;background:var(--card)}.palette{display:grid;gap:5px}.palette button{text-align:left}.atlas-tools{margin-top:14px;padding-top:10px;border-top:1px solid var(--edge)}.atlas-tools h3{font-size:14px;margin:10px 0 5px}.atlas-tools p{font-size:12px}.atlas-status{min-height:2.5em;overflow-wrap:anywhere}.atlas-palette{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:7px 0 12px}.atlas-swatch{width:100%;aspect-ratio:1;min-height:48px;padding:2px;background-repeat:no-repeat;background-position:center;background-size:48px 48px;image-rendering:pixelated;border:2px solid var(--edge)}.atlas-swatch[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 2px #f0c17055}.atlas-file{display:none}.item-atlas-tools{margin-top:14px;padding-top:10px;border-top:1px solid var(--edge)}.item-atlas-tools>p{font-size:12px}.item-atlas{min-width:0;padding:8px;border:1px solid var(--edge);border-radius:7px;background:#141b29}.item-atlas h4{font-size:12px;margin:2px 0 6px}.item-atlas .item-load{width:100%;min-height:32px;padding:4px;font-size:12px}.item-atlas .atlas-status{font-size:11px;min-height:2em}.item-atlas-palette{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}.item-swatch{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:68px;padding:4px;font-size:10px;line-height:1.1;text-align:center}.item-swatch img{width:36px;height:36px;object-fit:contain;image-rendering:pixelated}.item-atlas-tools #itemAtlases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.inventory-icon{width:22px;height:22px;object-fit:contain;image-rendering:pixelated;vertical-align:middle}.play-mode #playItems li{display:flex;align-items:center;gap:6px}.board{display:grid;grid-template-columns:repeat(var(--columns,11),minmax(0,1fr));width:min(100%,550px);margin:auto;border:2px solid var(--edge);touch-action:none;user-select:none}.tile{position:relative;aspect-ratio:1;min-width:0;min-height:0;padding:0;border-radius:0;border:0;border-right:1px solid #20263144;border-bottom:1px solid #20263144;background:#9ca6b4 center/100% 100% no-repeat;image-rendering:pixelated;font-size:clamp(11px,2.7vw,24px);text-shadow:0 1px 2px black;display:grid;place-items:center;line-height:1}.tile.wall{background-color:#343e5a}.tile:hover,.tile:focus-visible,.tile.selected{z-index:1;outline:2px solid #f0c170;outline-offset:-2px}.tile img{width:100%;height:100%;object-fit:contain;image-rendering:pixelated;pointer-events:none}.tile.boss-tile{z-index:4}.tile.boss-tile img{position:absolute;width:200%;height:200%;max-width:none;max-height:none;z-index:4}.tile span{pointer-events:none}.battle-lunge{animation:battle-lunge .3s ease-out}@keyframes battle-lunge{0%{filter:brightness(1)}35%{filter:brightness(2);transform:scale(1.09)}100%{filter:brightness(1);transform:scale(1)}}.damage-float{position:absolute;z-index:8;top:0;color:#ff7c8b;font-weight:800;font-size:13px;white-space:nowrap;text-shadow:0 1px 3px #000;animation:damage-float .3s ease-out forwards}@keyframes damage-float{0%{opacity:0;transform:translateY(12px)}30%{opacity:1}100%{opacity:0;transform:translateY(-18px)}}@media(prefers-reduced-motion:reduce){.battle-lunge,.damage-float{animation:none}.damage-float{opacity:1;top:-4px}}.world{min-width:0}.control{display:grid;gap:5px;margin:7px 0}.control input,.control select{width:100%}.dpad{display:grid;grid-template-columns:repeat(3,40px);gap:4px;justify-content:center;margin-top:8px}.dpad button:first-child{grid-column:2}.dpad button:nth-child(2){grid-column:1}#status{min-height:2.5em;overflow-wrap:anywhere}#stats{margin-bottom:10px;text-align:center}.error{color:#ffb1a6}@media(max-width:767px){.play-mode{max-width:100%;padding:12px}.layout.playing{grid-template-columns:minmax(0,1fr);gap:10px}.layout.playing #playSidebar{grid-column:1;width:100%;height:auto;overflow:visible}.layout.playing #world{grid-column:1;width:352px;max-width:100%;height:auto;margin:0 auto}.layout.playing #board{grid-template-columns:repeat(var(--columns,11),minmax(0,1fr));width:352px;max-width:100%;height:352px}.layout.playing .tile{width:100%;height:auto;aspect-ratio:1;font-size:16px}.layout.playing #dpad{display:grid!important;position:fixed;right:12px;bottom:12px;z-index:20;padding:8px;border-radius:10px;background:#111626dd;box-shadow:0 2px 12px #0009}}@media(max-width:375px){.layout.playing #world{width:176px}.layout.playing #board{grid-template-columns:repeat(var(--columns,11),minmax(0,1fr));width:176px;height:176px}.layout.playing .tile{width:100%;height:auto;aspect-ratio:1;font-size:11px}.play-mode .stats-grid{grid-template-columns:repeat(5,auto);font-size:12px}}@media(max-width:800px){.layout{grid-template-columns:140px 1fr}.layout>#detail{grid-column:1/-1}}@media(max-width:570px){main{padding:10px}.layout{display:flex;flex-direction:column}.layout>*{width:100%}.palette{grid-template-columns:repeat(3,1fr)}.palette button{font-size:12px;padding:4px}.item-atlas-tools #itemAtlases{grid-template-columns:repeat(2,minmax(0,1fr))}.item-atlas{padding:5px}.item-swatch{font-size:9px;min-height:60px;padding:2px}.item-swatch img{width:32px;height:32px}.tile{font-size:20px}}
 .play-mode #equippedItems{list-style:none;margin:0;padding:0;display:grid;gap:4px}.play-mode #equippedItems li{display:flex;align-items:center;gap:6px}.play-mode #playEquipment[hidden]{display:none}.play-mode #playEquipment h3{margin:0 0 4px}
+
+.tile.connected-brown-wall{border:0}
+/* Stage 1 actors: stepped artwork motion without moving hitboxes or map tiles. */
+.tile .idle-actor{animation-duration:var(--idle-period);animation-delay:var(--idle-phase);animation-timing-function:steps(1,end);animation-iteration-count:infinite;transform-origin:50% 83%}
+.tile .idle-bat{animation-name:idle-bat}
+.tile .idle-slime{animation-name:idle-slime}
+.tile .idle-guide,.tile .idle-skeleton{animation-name:idle-breath}
+.tile .idle-golem{animation-name:idle-golem}
+.tile .idle-boss{animation-name:idle-boss}
+@keyframes idle-bat{0%,100%{transform:none}25%{transform:translateY(-6%)}50%{transform:translateY(-10%) scaleX(.92)}75%{transform:translateY(-6%)}}
+@keyframes idle-slime{0%,100%{transform:none}32%{transform:scale(1.058,.93)}60%{transform:scale(.97,1.05)}}
+@keyframes idle-breath{0%,100%{transform:none}45%{transform:translateY(-3%)}80%{transform:none}}
+@keyframes idle-golem{0%,100%{transform:none}55%{transform:translateY(-3%) scaleY(1.025)}78%{transform:none}}
+@keyframes idle-boss{0%,100%{transform:none}40%{transform:translateY(-2%) scaleY(1.03)}74%{transform:none}}
+@media(prefers-reduced-motion:reduce){.tile .idle-actor{animation:none!important}}
+.play-mode .stats-grid{align-items:center;font-variant-numeric:tabular-nums}
+.hud-icon{display:inline-flex;width:24px;height:24px;align-items:center;justify-content:center}
+.hud-icon img{display:block;width:24px;height:24px;image-rendering:pixelated}
+.hud-icon img:not([src]){visibility:hidden}
+
+.tile.enemy-tile>.enemy-hp{position:absolute;bottom:1px;left:50%;transform:translateX(-50%);z-index:5;white-space:nowrap;padding:1px 2px;border-radius:3px;font:750 clamp(8px,calc(var(--play-board,416px) / 49),14px)/1 system-ui,sans-serif;color:#fff1d3;background:#191625eb;box-shadow:0 0 0 1px #14122180;text-shadow:none}
+@media(min-width:480px){.tile.enemy-tile>.enemy-hp::after{content:' HP'}}
+.tile.enemy-tile>.enemy-hp.danger{color:#ffadb1}
+.tile.enemy-tile:hover>.enemy-hp{background:#151020}
+#openMonsterBook{width:100%;display:flex;align-items:center;gap:8px;margin:9px 0 4px;padding:5px 8px;text-align:left;font-weight:700}
+#openMonsterBook img,#monsterBook img{image-rendering:pixelated;object-fit:contain}
+#monsterBook{width:min(590px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;color:var(--ink);background:#191f32;border:2px solid #b88e52;border-radius:10px;padding:12px}
+#monsterBook::backdrop{background:#080b16b8}
+#coinShrine{width:min(420px,calc(100vw - 24px));max-height:calc(100dvh - 26px);overflow:auto;color:var(--ink);background:#191f32;border:2px solid #b88e52;border-radius:10px;padding:16px}
+#coinShrine::backdrop{background:#080b16b8}
+#shrineGoods{display:grid;gap:7px;margin-top:12px}
+#shrineGoods button{text-align:left;padding:9px;border-color:#806541}
+.book-heading{display:flex;justify-content:space-between;align-items:center;gap:7px}
+.book-heading h2{margin:0;color:#f5d099;font-size:19px}
+.book-entries{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+.book-entry{display:grid;grid-template-columns:40px minmax(0,1fr) auto;align-items:center;gap:8px;padding:6px;border:1px solid #46516b;border-radius:6px;background:#242d43}
+.book-entry img{width:36px;height:36px}
+.book-entry strong{display:block;color:#f7ecd7}
+.book-entry .book-stats{color:var(--muted);font-size:12px}
+.book-entry .book-loss{font-weight:750;color:#f6ce7e;text-align:right;font-size:12px}
+.book-entry .book-loss.danger{color:#ffadb1}
+
+.play-mode #stageGoal{margin:2px 0 6px;padding:7px 8px;border-left:2px solid var(--accent);background:#242338;font-size:12px;line-height:1.35;color:var(--ink)}
+
+#towerDialogue{width:min(480px,calc(100vw - 28px));max-height:calc(100dvh - 30px);margin:auto;padding:18px;border:2px solid #b88e52;border-radius:10px;background:#191f32;color:var(--ink);box-shadow:0 14px 42px #060913c4}
+#towerDialogue::backdrop{background:#080b16a3}
+.dialogue-head{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+#dialoguePortrait{width:52px;height:52px;image-rendering:pixelated;background:#282e48;border:1px solid var(--edge);border-radius:5px}
+#dialogueSpeaker{font-size:18px;color:var(--accent);margin:0}
+#dialogueLine{font-size:16px;line-height:1.55;min-height:4.7em;color:var(--ink)}
+.dialogue-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px}
+#dialoguePage{color:var(--muted);font-size:12px}
+.board img.theo-idling{transform-origin:50% 94%;animation:theo-breathe 1.8s steps(1,end) infinite}
+@keyframes theo-breathe{0%,75%,100%{transform:none}40%{transform:scaleY(.96)}}
+@media(prefers-reduced-motion:reduce){.board img.theo-idling{animation:none}}
+.board{position:relative}.board>.theo-layer{position:absolute;z-index:6;inset:auto;pointer-events:none;display:block;object-fit:contain;image-rendering:pixelated;will-change:transform}
+
+/* Play mode uses the largest native-pixel board that fits both viewport axes. */
+main.play-mode{box-sizing:border-box;max-width:none;min-height:100dvh;padding:12px;display:grid;place-content:center;justify-items:start}
+main.play-mode .layout.playing{display:grid;width:max-content;max-width:100%;grid-template-columns:212px var(--play-board,624px);gap:10px;align-items:start}
+main.play-mode .layout.playing #playSidebar{grid-column:1;grid-row:1;width:212px;height:var(--play-board,624px);min-height:0}
+main.play-mode .layout.playing #playSidebar>*{flex-shrink:0}
+main.play-mode .layout.playing #world{grid-column:2;grid-row:1;width:var(--play-board,624px);height:var(--play-board,624px);max-width:none;margin:0;isolation:isolate}
+main.play-mode .layout.playing #board{width:100%;height:100%;max-width:none}
+main.play-mode .layout.playing .tile{height:100%;min-height:0}
+#world #towerDialogue{position:absolute;inset:auto var(--room-inset,49px) var(--room-inset,49px);width:auto;max-width:none;max-height:calc(100% - 2 * var(--room-inset,49px));overflow:auto;margin:0;z-index:25;padding:14px 16px;background:#172034f7;box-shadow:0 8px 20px #080d18ae}
+#world #towerDialogue:not([open]){display:none}
+#world #towerDialogue .dialogue-head{margin-bottom:4px}
+#world #dialogueLine{min-height:2.7em;margin:4px 0}
+#world #towerDialogue .dialogue-footer{margin-top:7px}
+@media(max-width:760px){
+ main.play-mode{place-content:start center;justify-items:stretch}
+ main.play-mode .layout.playing{width:var(--play-board,320px);grid-template-columns:minmax(0,1fr)}
+ main.play-mode .layout.playing #world{grid-column:1;grid-row:1}
+ main.play-mode .layout.playing #playSidebar{grid-column:1;grid-row:2;width:100%;height:auto}
+ #world #towerDialogue{padding:8px}
+ #world #dialogueLine{font-size:13px;line-height:1.35}
+ #world #dialoguePortrait{width:32px;height:32px}
+ #world #dialogueSpeaker{font-size:15px}
+ #world #dialogueNext{min-height:30px;padding:4px 8px}
+}
 </style>
 <main id="app"><small>TALES OF THEO: MOTA TOWER</small><h1>Floor Designer</h1><p>Play the opening floors, then switch to Edit Floor to change the draft.</p>
 <nav class="bar" id="editorToolbar" aria-label="Project tools"><button id="returnPlay">Back to Play</button><button id="startFromDraft">Start run from draft</button><label>Floor <select id="floors" aria-label="Floor"></select></label><button id="add">Add floor</button><button id="undo">Undo</button><button id="loadStageOne" hidden>Load Stage 1 (Floors 0–13)</button><button id="adoptGallery">Use new Floor 1 in draft</button><button id="expandDraft" hidden>Expand saved floors to 13×13</button><button id="preview" class="primary">Preview draft</button><button id="validate">Validate tower</button><button id="export">Export tower</button><button id="import">Import tower</button><input type="file" id="file" accept=".json,application/json" hidden></nav>
-<section class="layout" id="layout"><aside class="panel play-sidebar" id="playSidebar"><h2>Tales of Theo</h2><p id="playFloorName">Floor 0 · Guide lobby</p><div class="stats-grid"><span>HP</span><b id="playHp">20 / 240</b><span>Attack</span><b id="playAtk">4</b><span>Defense</span><b id="playDef">1</b></div><section id="playEquipment" aria-labelledby="equipmentTitle" hidden><h3 id="equipmentTitle">Equipment</h3><ul id="equippedItems"></ul></section><h3>Keys &amp; Gold</h3><div class="stats-grid"><span class="key-blue-text">Blue keys</span><b id="playBlueKeys">0</b><span class="key-red-text">Red keys</span><b id="playRedKeys">0</b><span class="key-green-text">Green keys</span><b id="playGreenKeys">0</b><span class="key-gold-text">Gold chest keys</span><b id="playGoldKeys">0</b><span>Gold</span><b id="playGold">0</b></div><h3>Items</h3><ul id="playItems"></ul><p id="howTo">Move with arrows or WASD. On touch, tap an adjacent tile or use the direction pad. Point to an enemy to preview its HP cost; step toward it twice to confirm. Floor 0 teaches keys and the broken sword. Blue, red, and green keys open matching doors; gold keys open chests.</p><div id="combatPreview" class="combat-preview" role="status" aria-live="polite">Combat preview: move near or point to an enemy to see the HP tradeoff.</div><p id="playMessage" role="status">Find the blue key in the guide lobby.</p><button id="loadStageOnePlay" hidden>Load Stage 1 (Floors 0–13)</button><button id="expandDraftPlay" type="button" hidden>Expand saved floors to 13×13</button><button id="tryGallery" type="button">Try new Floor 1</button><button id="editFloor" class="primary">Edit Floor</button><button id="backToEdit" hidden>Back to Edit</button><button id="restartRun">Start new run from draft</button><p id="playDraftNote">Edits stay in the draft. Preview them in Edit Floor, or explicitly start a new run from the current draft.</p></aside><aside class="panel" id="toolbox"><h2>Tools</h2><p>Select a tool, then click a tile. Use Select / move and drag an object, or tap it and tap an empty destination. Select stairs to edit their link.</p><div class="palette" id="palette"></div><section class="atlas-tools"><h3>Walls atlas</h3><button id="loadWalls" type="button">Load 16×16 wall PNG</button><input id="wallsFile" class="atlas-file" type="file" accept="image/png,.png"><p id="wallsStatus" class="atlas-status" role="status">Load a 112×96 atlas to select wall variants.</p><div id="wallsPalette" class="atlas-palette" aria-label="Wall atlas tiles"></div><h3>Floors atlas</h3><button id="loadFloors" type="button">Load 16×16 floor PNG</button><input id="floorsFile" class="atlas-file" type="file" accept="image/png,.png"><p id="floorsStatus" class="atlas-status" role="status">Load a 128×80 atlas to select floor variants.</p><div id="floorsPalette" class="atlas-palette" aria-label="Floor atlas tiles"></div></section><section class="item-atlas-tools"><h3>Items atlas variants</h3><p>Choose a variant, then choose its object tool and place it. Local item sheets override placeholders.</p><div class="item-atlas" id="itemAtlases"></div></section></aside><section class="panel world" id="world"><div id="stats" hidden></div><div class="board" id="board" aria-label="Dungeon grid"></div><div id="dpad" class="dpad" hidden></div><p id="status" role="status"></p></section><aside class="panel" id="detail"><h2 id="detailTitle">Tile details</h2><div id="info"></div></aside></section>
-</main>
+<section class="layout" id="layout"><aside class="panel play-sidebar" id="playSidebar"><h2>Tales of Theo</h2><p id="playFloorName">Floor 0 · Guide lobby</p><p id="stageGoal"></p><div class="stats-grid"><span class="hud-icon" data-hud-icon="hp" title="HP"><img alt="HP" width="24" height="24" draggable="false"></span><b id="playHp">56</b><span class="hud-icon" data-hud-icon="attack" title="Attack"><img alt="Attack" width="24" height="24" draggable="false"></span><b id="playAtk">4</b><span class="hud-icon" data-hud-icon="defense" title="Defense"><img alt="Defense" width="24" height="24" draggable="false"></span><b id="playDef">1</b></div><section id="playEquipment" aria-labelledby="equipmentTitle" hidden><h3 id="equipmentTitle">Equipment</h3><ul id="equippedItems"></ul></section><h3>Keys &amp; Gold</h3><div class="stats-grid"><span class="hud-icon" data-hud-icon="blue-key" title="Blue keys"><img alt="Blue keys" width="24" height="24" draggable="false"></span><b id="playBlueKeys">0</b><span class="hud-icon" data-hud-icon="red-key" title="Red keys"><img alt="Red keys" width="24" height="24" draggable="false"></span><b id="playRedKeys">0</b><span class="hud-icon" data-hud-icon="green-key" title="Green keys"><img alt="Green keys" width="24" height="24" draggable="false"></span><b id="playGreenKeys">0</b><span class="hud-icon" data-hud-icon="chest-key" title="Gold chest keys"><img alt="Gold chest keys" width="24" height="24" draggable="false"></span><b id="playGoldKeys">0</b><span class="hud-icon" data-hud-icon="gold" title="Gold"><img alt="Gold" width="24" height="24" draggable="false"></span><b id="playGold">0</b></div><button id="openMonsterBook" type="button" aria-haspopup="dialog" hidden><img id="monsterBookIcon" alt="" width="24" height="24">Monster Book</button><h3>Items</h3><ul id="playItems"></ul><p id="howTo">Move with arrows or WASD. Stand next to an NPC and press Space or step toward them to talk. Esc closes dialogue. On touch, tap an adjacent tile or use the direction pad. Step toward an enemy twice to confirm a fight. Keys open matching doors; gold keys open chests.</p><div id="combatPreview" class="combat-preview" role="status" aria-live="polite">Combat preview: move near or point to an enemy to see the HP tradeoff.</div><p id="playMessage" role="status">Find the blue key in the guide lobby.</p><button id="loadStageOnePlay" hidden>Load Stage 1 (Floors 0–13)</button><button id="expandDraftPlay" type="button" hidden>Expand saved floors to 13×13</button><button id="tryGallery" type="button">Try new Floor 1</button><button id="editFloor" class="primary">Edit Floor</button><button id="backToEdit" hidden>Back to Edit</button><button id="restartRun">Start new run from draft</button><p id="playDraftNote">Edits stay in the draft. Preview them in Edit Floor, or explicitly start a new run from the current draft.</p></aside><aside class="panel" id="toolbox"><h2>Tools</h2><p>Select a tool, then click a tile. Use Select / move and drag an object, or tap it and tap an empty destination. Select stairs to edit their link.</p><div class="palette" id="palette"></div><section class="atlas-tools"><h3>Walls atlas</h3><button id="loadWalls" type="button">Load 16×16 wall PNG</button><input id="wallsFile" class="atlas-file" type="file" accept="image/png,.png"><p id="wallsStatus" class="atlas-status" role="status">Load a 112×96 atlas to select wall variants.</p><div id="wallsPalette" class="atlas-palette" aria-label="Wall atlas tiles"></div><h3>Floors atlas</h3><button id="loadFloors" type="button">Load 16×16 floor PNG</button><input id="floorsFile" class="atlas-file" type="file" accept="image/png,.png"><p id="floorsStatus" class="atlas-status" role="status">Load a 128×80 atlas to select floor variants.</p><div id="floorsPalette" class="atlas-palette" aria-label="Floor atlas tiles"></div></section><section class="item-atlas-tools"><h3>Items atlas variants</h3><p>Choose a variant, then choose its object tool and place it. Local item sheets override placeholders.</p><div class="item-atlas" id="itemAtlases"></div></section></aside><section class="panel world" id="world"><div id="stats" hidden></div><div class="board" id="board" aria-label="Dungeon grid"></div><div id="dpad" class="dpad" hidden></div><p id="status" role="status"></p>
+<dialog id="coinShrine" aria-labelledby="shrineName"><div class="book-heading"><h2 id="shrineName"></h2><form method="dialog"><button autofocus>Leave</button></form></div><p id="shrineBalance"></p><div id="shrineGoods"></div></dialog>
+<dialog id="monsterBook" aria-labelledby="monsterBookTitle"><div class="book-heading"><h2 id="monsterBookTitle">Monster Book</h2><form method="dialog"><button autofocus>Close</button></form></div><p id="bookFloor"></p><ul id="bookEntries" class="book-entries"></ul></dialog>
+<dialog id="towerDialogue" aria-modal="true" aria-labelledby="dialogueSpeaker" aria-describedby="dialogueLine">
+  <div class="dialogue-head"><img id="dialoguePortrait" alt=""><h2 id="dialogueSpeaker"></h2></div>
+  <p id="dialogueLine" aria-live="polite"></p>
+  <div class="dialogue-footer"><span id="dialoguePage"></span><button type="button" class="primary" id="dialogueNext">Continue</button></div>
+</dialog>
+</section><aside class="panel" id="detail"><h2 id="detailTitle">Tile details</h2><div id="info"></div></aside></section>
+
+<details style="margin-top:14px"><summary>Art credits</summary><p>Goblin sprite: <a href="https://pixelatlas.org/en/">Pixel Atlas</a>, sprite 1167640.</p></details></main>
 <script src="assets/floor-atlas-data.js"></script>
 <script src="assets/items-data.js"></script>
 <script>
 'use strict';
 const $=id=>document.getElementById(id),N=121,W=11,KEY='mota-tower-editor-v1',clone=o=>JSON.parse(JSON.stringify(o));
-const T={spawn:['Theo start','●'],guide:['Guide','🧙'],brokenSword:['Broken sword','⚔'],up:['Stairs up','⇧'],down:['Stairs down','⇩'],door:['Door','🔒'],key:['Key','🔑'],potion:['Potion','🧪'],book:['Spellbook','📕'],shield:['Shield','🛡'],sword:['Sword','🗡'],slime:['Slime','🟢'],bat:['Bat','🦇'],skeleton:['Skeleton','☠'],strongSkeleton:['Armored skeleton','☠'],stoneGolem:['Stone golem','◈'],lizardBoss:['Stone-Eating Lizard','◉'],cache:['Legacy cache','▣'],chest:['Gold chest','▣'],whetstone:['Ruby whetstone','♦'],armorPlate:['Steel reinforcement plate','▰'],fragment:['Sword fragment','✦'],shortcut:['Return shortcut','↟'],demoComplete:['Stage 1 complete','✓']};
+const T={coinShrine:['Upgrade shrine','+'],ironSentinel:['Iron Sentinel','I'],wardSentinel:['Ward Sentinel','W'],forgeKey:['Forge Key','K'],forgeChest:['Forge Chest','C'],wardCore:['Ward Core','*'],wardBench:['Ward Bench','W'],monsterBook:['Monster Book','B'],spawn:['Theo start','●'],guide:['Guide','🧙'],brokenSword:['Broken sword','⚔'],up:['Stairs up','⇧'],down:['Stairs down','⇩'],door:['Door','🔒'],key:['Key','🔑'],potion:['Potion','🧪'],book:['Spellbook','📕'],shield:['Shield','🛡'],sword:['Sword','🗡'],slime:['Slime','🟢'],bat:['Bat','🦇'],goblin:['Goblin','◆'],skeleton:['Skeleton','☠'],strongSkeleton:['Armored skeleton','☠'],stoneGolem:['Stone golem','◈'],lizardBoss:['Stone-Eating Lizard','◉'],cache:['Legacy cache','▣'],chest:['Gold chest','▣'],whetstone:['Ruby whetstone','♦'],armorPlate:['Steel reinforcement plate','▰'],fragment:['Sword fragment','✦'],shortcut:['Return shortcut','↟'],demoComplete:['Stage 1 complete','✓']};
 const labels={select:'Select / move',wall:'Paint wall',floor:'Paint floor',erase:'Erase object'};
 const files={floor:'floor',wall:'wall',spawn:'theo',guide:'guide',brokenSword:'broken-sword',up:'stairs-up',down:'stairs-down',door:'door-yellow',key:'key-yellow',potion:'potion',shield:'shield',sword:'sword',slime:'slime',bat:'bat',skeleton:'skeleton',strongSkeleton:'strong-skeleton',stoneGolem:'stone-golem',lizardBoss:'stone-eating-lizard',whetstone:'ruby-whetstone',armorPlate:'steel-plate',fragment:'sword-fragment',shortcut:'return-shortcut',chest:'chest',cache:'cache'};
 const sizeOf=f=>f?.size??W, within=(f,x,y)=>!!f&&Number.isInteger(x)&&Number.isInteger(y)&&x>=1&&y>=1&&x<=sizeOf(f)&&y<=sizeOf(f);
@@ -24,8 +114,32 @@ const galleryWalls={
   light:tileArt('<path fill="#82796a" d="M0 0h16v16H0z"/><path fill="#c9bea4" d="M0 1h10v5H0zM11 1h5v5h-5zM0 8h5v6H0zM6 8h10v6H6z"/><path fill="#ece1c7" d="M0 1h10v1H0zM6 8h10v1H6z"/>'),
   dark:tileArt('<path fill="#352720" d="M0 0h16v16H0z"/><path fill="#644630" d="M0 1h10v5H0zM11 1h5v5h-5zM0 8h5v6H0zM6 8h10v6H6z"/><path fill="#7b543a" d="M0 1h10v1H0zM6 8h10v1H6z"/>')
 };
-function floorTileSource(f,base,variantIndex,variant){
-  if(f.id===1&&base==='wall'){
+const brownCourses=new Map();
+function connectedBrownWall(f,i,variantIndex){
+  return (f.id>=0&&f.id<=13)&&f.terrain[i]===1&&variantIndex===1&&!userLoaded.walls;
+}
+function brownWallAt(f,i){
+  const [x]=pos(i,f),phase=(x-1)*16%12;
+  if(brownCourses.has(phase))return brownCourses.get(phase);
+  const rect=(x,y,w,h,fill)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+fill+'"/>';
+  let svg=rect(0,0,16,16,'#36261f');
+  for(let row=0;row<2;row++){
+    const offset=-(phase+row*6)%12;
+    for(let left=offset-12;left<16;left+=12){
+      const top=row*8+1;
+      svg+=rect(left+1,top,11,7,row?'#694931':'#725138');
+      svg+=rect(left+1,top,11,1,row?'#896248':'#957053');
+      svg+=rect(left+1,top+6,11,1,'#55392b');
+      svg+=rect(left+1,top+1,1,5,'#7b563c');
+      svg+=rect(left+4,top+3,3,1,'#78563c');
+      svg+=rect(left+7,top+5,2,1,'#61422e');
+    }
+  }
+  const src=tileArt(svg);brownCourses.set(phase,src);return src;
+}
+function floorTileSource(f,base,variantIndex,variant,i){
+  if(connectedBrownWall(f,i,variantIndex))return brownWallAt(f,i);
+  if((f.id>=0&&f.id<=13)&&base==='wall'){
     if(variantIndex===1)return variant?.brownSrc??galleryWalls.dark;
     if(variantIndex>=21)return variant?.src??galleryWalls.light;
   }
@@ -33,38 +147,251 @@ function floorTileSource(f,base,variantIndex,variant){
 }
 // Replaceable stage-one PNGs work in offline playtests as well as on a server.
 const stageSprites={spawn:'theo',guide:'guide',slime:'slime',bat:'bat',skeleton:'skeleton',
-  strongSkeleton:'armored_skeleton',stoneGolem:'golem',lizardBoss:'stone_eating_lizard',
+  strongSkeleton:'armored_skeleton',stoneGolem:'golem',lizardBoss:'stone_eating_lizard',goblin:'goblin',
   shield:'shield',whetstone:'whetstone',armorPlate:'reinforcement_plate',fragment:'sword_fragment',
   up:'stairs_up',down:'stairs_down',shortcut:'shortcut'};
+// Local Stage 1 art overrides. Other variants are available for future floor designs.
+const stageArtOverrides={
+  spawn:'hero/theo_stage1_idle.png',
+  slime:'enemies/slime_green.png',
+  bat:'enemies/bat_blue.png',
+  goblin:'enemies/goblin-1167640-16px.png',
+  skeleton:'enemies/skeleton-1112479-16px.png',
+  strongSkeleton:'enemies/skeleton-axeman-1113028-16px.png',
+  stoneGolem:'enemies/golem_blue.png',
+  shield:'items/knight-shield-685622-16px.png'
+};
+// Compact fallback art; the same base is used in both wizard states.
+const wizardPalette={o:'#241b36',p:'#6449a4',v:'#9377db',l:'#c6acf9',g:'#edbb5e',s:'#e6a87f',f:'#ffd5a5',b:'#a3afd5',w:'#f3edff',d:'#393054',e:'#392941'};
+const wizardRows=[
+ '.......oo.......','......ovpo......','......olpo......','.....ovvppo.....',
+ '....opvvppoo....','..oovpggppppoo..','..oooooooooooo..','.....oeffe......',
+ '.....ofssfo.....','....obwwwbo.....','...opobwbopo....','...ovpoboopo....',
+ '...ovvpgppdo....','...opvpppdpo....','...oppddppdo....','....ooooooo.....'];
+const staffMarks='<path fill="#332137" d="M13 2h2v1h1v3h-1v9h-2V7h-1V4h1z"/><path fill="#ffcf72" d="M13 4h1v2h1v1h-1v7h-1V7h-1V5h1z"/><path fill="#87f4ea" d="M14 3h1v2h-2V4h1z"/><path fill="#e2fffa" d="M14 3h1v1h-1z"/>';
+function wizardPixelArt(equipped){
+ const body=wizardRows.map((row,y)=>Array.from(row,(c,x)=>wizardPalette[c]?'<rect x="'+x+'" y="'+y+'" width="1" height="1" fill="'+wizardPalette[c]+'"/>':'').join('')).join('');
+ return tileArt(body+(equipped?staffMarks:''));
+}
+const wizardArt={bare:wizardPixelArt(false),equipped:wizardPixelArt(true),staff:tileArt('<g transform="translate(-6,0)">'+staffMarks+'</g>')};
+const sealArt={
+ locked:tileArt('<path fill="#352841" d="M0 0h16v16H0z"/><path fill="#7e5caf" d="M1 1h14v14H1z"/><path fill="#3b2e65" d="M3 3h10v10H3z"/><path fill="#f1cb7e" d="M5 6h6v5H5zM6 4h4v2H6z"/><path fill="#51353b" d="M7 7h2v3H7z"/>'),
+ open:tileArt('<path fill="#302641" d="M0 0h16v16H0z"/><path fill="#916abd" d="M1 1h14v14H1z"/><path fill="#152b48" d="M3 4h10v11H3z"/><path fill="#80d8d0" d="M5 9h6v1H5zM4 11h8v1H4zM3 13h10v1H3z"/>')
+};
+art.wizardStaff=wizardArt.staff;
+function loadWizardSprites(){
+ const paths={bare:'wizard-1388292-16px.png',equipped:'wizard-1388467-16px.png'};
+ return Promise.all(Object.entries(paths).map(([pose,file])=>new Promise(done=>{
+   const img=new Image();
+   img.onload=()=>{
+     if(img.naturalWidth===16&&img.naturalHeight===16){
+       const previous=wizardArt[pose];
+       wizardArt[pose]=img.src;
+       for(const page of storyPages)if(page[2]===previous)page[2]=img.src;
+       if(storyActive())paintStoryPage();
+     }
+     done();
+   };
+   img.onerror=()=>done();
+   img.src='assets/npcs/'+file;
+ }))).then(()=>render());
+}
+function wizardSprite(run){return run?.restored?wizardArt.equipped:wizardArt.bare}
+let storyPages=[],storyIndex=0,storyReturnFocus=null,storyFinish=null;
+function storyActive(){return $('towerDialogue').open===true}
+function showStory(pages,onFinish=null){
+ if(storyActive())return;
+ resetWalkInput();
+ storyPages=pages;storyIndex=0;storyReturnFocus=document.activeElement;storyFinish=onFinish;
+ paintStoryPage();
+ $('towerDialogue').show();for(const id of ['board','playSidebar','dpad'])$(id).inert=true;$('dialogueNext').focus({preventScroll:true});
+}
+function paintStoryPage(){
+ const [speaker,line,portrait]=storyPages[storyIndex];
+ $('dialogueSpeaker').textContent=speaker;
+ $('dialogueLine').textContent=line;
+ $('dialoguePortrait').src=portrait;
+ $('dialoguePage').textContent=(storyIndex+1)+' / '+storyPages.length;
+ $('dialogueNext').textContent=storyIndex+1<storyPages.length?'Continue':'Close';
+}
+function nextStory(){
+ if(!storyActive())return;
+ if(storyIndex+1===storyPages.length){const finish=storyFinish;storyFinish=null;closeStory();finish?.()}
+ else{storyIndex++;paintStoryPage()}
+}
+function closeStory(){
+ if(!storyActive())return;storyFinish=null;$('towerDialogue').close();
+ for(const id of ['board','playSidebar','dpad'])$(id).inert=false;
+ if(storyReturnFocus?.isConnected&&storyReturnFocus!==document.body)storyReturnFocus.focus({preventScroll:true});
+ storyReturnFocus=null;
+}
+function completeWizardOpening(run){
+ if(run.metWizard)return;
+ run.metWizard=true;
+ const floor=run.map.floors.find(f=>f.id===0);
+ const [key,wiz]=Object.entries(floor?.objects??{}).find(([,o])=>o.type==='guide'&&o.stageOpening)??[];
+ if(wiz){
+   const nook=index(8,5,floor);
+   if(!floor.terrain[nook]&&!floor.objects[nook]&&nook!==run.p&&nook!==+key){
+     floor.objects[nook]=wiz;delete floor.objects[key];
+     run.wizardSlide={from:+key,to:nook};
+   }
+   if(!run.gear.sword)run.gear.sword={type:'brokenSword',variant:0};
+   run.keys.blue++;
+ }
+ render();status(wiz?'Received the broken sword and a blue key. The stairs are clear.':'The wizard’s staff is on Floor 13.');
+}
+function meetWizard(run){
+ const isOpening=Object.values(cur().objects).some(o=>o.type==='guide'&&o.stageOpening);
+ if(isOpening){
+   const h=heroArt.southidle??art.spawn,w=wizardArt.bare;
+   showStory([
+    ['Wizard','Take it slow. You collapsed at the bottom of the stairs, so I pulled you to safety. Don’t rush back up and make me rescue you again.',w],
+    ['Theo','My sword’s gone. Did you see the princess? There was a lamp in the east window.',h],
+    ['Wizard','That was her. She cut the rope they were hauling me up with and shoved this sword into my hands. It broke before I reached the bottom.',w],
+    ['Theo','She saved you. Now let me try to save her.',h],
+    ['Wizard','On Floor 13, a stone-eating lizard dragged my staff into its nest. Bring it back, and I can mend this sword and break the seal above it.',w],
+    ['Theo','I’ll bring it back. But I’m going all the way up, with or without you.',h],
+    ['Wizard','I thought you might. Here’s her sword and a blue key. Leave the fights you can’t win for the way back down.',w]
+   ],()=>completeWizardOpening(run));return;
+ }
+ run.metWizard=true;
+ render();status('The wizard’s staff is on Floor 13.');
+ const theo=heroArt.southidle??art.spawn;
+ showStory([
+ ['Wizard','The princess is alive. I saw her light three nights running, high above the old seal.',wizardArt.bare],
+ ['Theo','Then why are you waiting down here?',theo],
+ ['Wizard','Something on the thirteenth floor took my staff. Without it, I can’t break the seal. '+(run.gear.sword?'That blade of yours will hold. Bring me my staff and I can mend it.':'Take the broken sword by the stairs. It’ll hold until you bring me my staff.'),wizardArt.bare]
+ ]);
+}
+function returnWizardStaff(run){
+ run.metWizard=true;run.restored=true;run.atk+=2;
+ run.items=run.items.filter(x=>x?.type!=='wizardStaff'&&x?.type!=='fragment');
+ run.gear.sword={type:'restoredSword',variant:1};
+ render();status('Stage 1 complete: sword restored (+2 Attack). The seal to Floor 14 is open.');
+ showStory([
+ ['Wizard','There you are. I thought that lizard would chew through the handle.',wizardArt.equipped],
+ ['Theo','Can it open the seal?',heroArt.southidle??art.spawn],
+ ['Wizard','Listen. That was the lock on Floor 14. Now give me your sword. I can see exactly where it broke.',wizardArt.equipped],
+ ['Wizard','There. The blade will hold this time. The princess is still waiting, Theo.',wizardArt.equipped]
+ ]);
+}
+const stageIdle={guide:['guide',2400],slime:['slime',1250],bat:['bat',680],skeleton:['skeleton',1650],
+  strongSkeleton:['skeleton',1950],stoneGolem:['golem',2550],lizardBoss:['boss',2200]};
+function applyStageIdle(sprite,tile,kind,i,floor){
+  const actor=stageIdle[kind];
+  if(!actor||floor<0||floor>13)return;
+  const [motion,period]=actor;
+  sprite.classList.add('idle-actor','idle-'+motion);
+  sprite.style.setProperty('--idle-period',period+'ms');
+  sprite.style.setProperty('--idle-phase',-Math.floor((performance.now()+i*137+floor*211)%period)+'ms');
+}
+const heroDirections=['north','south','east','west'],heroArt={};
+function loadHeroDirections(){
+  return Promise.all(heroDirections.flatMap(dir=>['idle','walk'].map(phase=>new Promise(resolve=>{
+    const img=new Image(), fallback='assets/hero/theo_stage1_'+phase+'_'+dir+'.png';
+    img.onload=()=>{heroArt[dir+phase]=img.src;resolve()};
+    img.onerror=phase==='idle'?()=>{img.onerror=()=>resolve();img.src=fallback}:()=>resolve();
+    img.src=phase==='idle'?'assets/hero/Idle/'+dir+'.png':fallback;
+  })))).then(()=>render());
+}
+function heroSource(run){
+  const dir=run.facing??'south';
+  const reduce=typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  return (!reduce&&run.walking&&heroArt[dir+'walk'])||heroArt[dir+'idle']||art.spawn;
+}
+const STEP_MS=104, WALK_STOP_MS=132;
+let heroLayer=null,heroAnchor=null,heroTween=null,boardTiles=[];
+function drawTheo(run){
+ if(!heroLayer)return;
+ if(!run){heroLayer.hidden=true;heroTween?.cancel();heroTween=null;heroAnchor=null;return}
+ const tile=boardTiles[run.p];if(!tile)return;
+ const next={run,floor:run.floor,tile:run.p,x:tile.offsetLeft,y:tile.offsetTop,w:tile.offsetWidth,h:tile.offsetHeight};
+ const sameWorld=heroAnchor?.run===run&&heroAnchor.floor===run.floor;
+ const changed=!sameWorld||heroAnchor.tile!==next.tile||heroAnchor.x!==next.x||heroAnchor.y!==next.y||heroAnchor.w!==next.w||heroAnchor.h!==next.h;
+ heroLayer.hidden=false;
+ if(changed){
+   let from=null;
+   if(sameWorld&&heroAnchor.tile!==next.tile&&run.walking&&!!heroLayer.animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+     const old=heroLayer.getBoundingClientRect(),target=tile.getBoundingClientRect();
+     from=[old.left-target.left,old.top-target.top];
+   }
+   heroTween?.cancel();heroTween=null;
+   Object.assign(heroLayer.style,{left:next.x+'px',top:next.y+'px',width:next.w+'px',height:next.h+'px'});
+   if(from&&Math.hypot(...from)<Math.max(next.w,next.h)*1.5){
+     heroTween=heroLayer.animate([{transform:'translate3d('+from[0]+'px,'+from[1]+'px,0)'},{transform:'translate3d(0,0,0)'}],{duration:STEP_MS,easing:'linear'});
+   }
+   heroAnchor=next;
+ }
+ setHeroSprite(heroLayer,run);
+}
+function setHeroSprite(sprite,run){
+  const dir=run.facing??'south', source=heroSource(run);
+  if(sprite.src!==source)sprite.src=source;
+  sprite.dataset.theo=dir;
+  sprite.classList.toggle('theo-idling',!run.walking);
+}
+function faceStep(run,dx,dy){
+  run.facing=dx>0?'east':dx<0?'west':dy<0?'north':'south';
+  const token=run.walking={};
+  setTimeout(()=>{
+    if(run.walking!==token)return;
+    run.walking=null;
+    if(activeRun()!==run)return;
+    drawTheo(run);
+  },WALK_STOP_MS);
+}
 function loadStageSprites(){
   return Promise.all(Object.entries(stageSprites).map(([type,name])=>new Promise(resolve=>{
+    const fallback='sprites/'+name+'.png';
+    const override=stageArtOverrides[type];
+    const first=type==='goblin'&&!override?fallback:override??fallback;
     const img=new Image();
     img.onload=()=>{art[type]=img.src;resolve()};
-    img.onerror=()=>resolve(); // Keep the original placeholder for missing art.
-    img.src='assets/sprites/'+name+'.png';
+    img.onerror=()=>{
+      if(!override){resolve();return}
+      img.onerror=()=>resolve(); // Keep the placeholder if both art files are missing.
+      img.src='assets/'+fallback;
+    };
+    img.src='assets/'+first;
   }))).then(()=>render());
 }
 // Native vector placeholders remain as fallbacks.
-const iconColors={spawn:'#7ce0bd',guide:'#dec184',brokenSword:'#b8c7dc',up:'#f0c170',down:'#f0c170',door:'#e7bc56',key:'#ffe17a',potion:'#d786cb',book:'#e9686c',shield:'#7fb8e7',sword:'#dce6f4',slime:'#8dd580',bat:'#9e9ee5',skeleton:'#d4d6dc',strongSkeleton:'#cc9e83',stoneGolem:'#aeb7c6',lizardBoss:'#88a589',cache:'#dfb75d',chest:'#e6c56a',whetstone:'#dc5263',armorPlate:'#7f9ebe',fragment:'#a4d3ff',shortcut:'#8fdaee',demoComplete:'#7ce0bd'};
-for(const [k,c] of Object.entries(iconColors)){const glyph=({spawn:'T',guide:'G',brokenSword:'†',up:'↑',down:'↓',door:'D',key:'K',potion:'P',book:'B',shield:'S',sword:'⚔',slime:'o',bat:'b',skeleton:'☠',strongSkeleton:'A',stoneGolem:'G',lizardBoss:'L',cache:'▣',chest:'C',whetstone:'W',armorPlate:'A',fragment:'✦',shortcut:'↟',demoComplete:'✓'})[k];art[k]=tileArt('<rect x="1" y="1" width="14" height="14" rx="2" fill="#202b40" stroke="'+c+'" stroke-width="1.5"/><text x="8" y="12" text-anchor="middle" font-size="10" font-family="sans-serif" font-weight="bold" fill="'+c+'">'+glyph+'</text>')}
+const iconColors={spawn:'#7ce0bd',guide:'#dec184',brokenSword:'#b8c7dc',up:'#f0c170',down:'#f0c170',door:'#e7bc56',key:'#ffe17a',potion:'#d786cb',book:'#e9686c',shield:'#7fb8e7',sword:'#dce6f4',slime:'#8dd580',bat:'#9e9ee5',goblin:'#95d46b',skeleton:'#d4d6dc',strongSkeleton:'#cc9e83',stoneGolem:'#aeb7c6',lizardBoss:'#88a589',cache:'#dfb75d',chest:'#e6c56a',whetstone:'#dc5263',armorPlate:'#7f9ebe',fragment:'#a4d3ff',shortcut:'#8fdaee',demoComplete:'#7ce0bd'};
+for(const [k,c] of Object.entries(iconColors)){const glyph=({spawn:'T',guide:'G',brokenSword:'†',up:'↑',down:'↓',door:'D',key:'K',potion:'P',book:'B',shield:'S',sword:'⚔',slime:'o',bat:'b',goblin:'G',skeleton:'☠',strongSkeleton:'A',stoneGolem:'G',lizardBoss:'L',cache:'▣',chest:'C',whetstone:'W',armorPlate:'A',fragment:'✦',shortcut:'↟',demoComplete:'✓'})[k];art[k]=tileArt('<rect x="1" y="1" width="14" height="14" rx="2" fill="#202b40" stroke="'+c+'" stroke-width="1.5"/><text x="8" y="12" text-anchor="middle" font-size="10" font-family="sans-serif" font-weight="bold" fill="'+c+'">'+glyph+'</text>')}
 
 const atlasSpecs={walls:{width:112,height:96,count:42,field:'wallVariants',label:'Wall'},floors:{width:128,height:80,count:40,field:'floorVariants',label:'Floor'}};
 const atlases={walls:null,floors:null},selectedVariant={walls:null,floors:null},atlasLoadSeq={walls:0,floors:0},userLoaded={walls:false,floors:false};let wallPaint=null,floorPaint=null;
 const itemAtlasSpecs={potions:{title:'Potions',width:64,height:16,count:4,names:['Red potion','Green potion','Blue potion','Yellow potion']},book:{title:'Spellbook',width:16,height:16,count:1,names:['Red spellbook']},keys:{title:'Keys',width:48,height:32,count:6,available:[0,1,2,3],names:['Blue key','Red key','Green key','Gold chest key',null,null]},swords:{title:'Swords',width:96,height:16,count:6,names:['Broken sword','Iron sword','Steel sword','Gold sword','Diamond sword','Enchanted sword']},doors:{title:'Doors',width:48,height:16,count:3,names:['Blue door','Red door','Green door']},chests:{title:'Chests',width:48,height:16,count:3,available:[0,1],names:['Closed gold chest','Closed gold chest','Open gold chest']}};
-const itemFamily={potion:'potions',book:'book',key:'keys',brokenSword:'swords',sword:'swords',restoredSword:'swords',door:'doors',chest:'chests'},itemAtlas={potions:null,book:null,keys:null,swords:null,doors:null,chests:null},selectedItemVariant={potions:0,book:0,keys:0,swords:1,doors:0,chests:0},itemAtlasSeq={potions:0,book:0,keys:0,swords:0,doors:0,chests:0},userItemAtlas={potions:false,book:false,keys:false,swords:false,doors:false,chests:false};
+const itemFamily={forgeChest:'chests',potion:'potions',book:'book',monsterBook:'book',key:'keys',brokenSword:'swords',sword:'swords',restoredSword:'swords',door:'doors',chest:'chests'},itemAtlas={potions:null,book:null,keys:null,swords:null,doors:null,chests:null},selectedItemVariant={potions:0,book:0,keys:0,swords:1,doors:0,chests:0},itemAtlasSeq={potions:0,book:0,keys:0,swords:0,doors:0,chests:0},userItemAtlas={potions:false,book:false,keys:false,swords:false,doors:false,chests:false};
 const itemDefaults={potion:0,book:0,key:0,brokenSword:0,sword:1,restoredSword:1,door:0,chest:0};
-function itemName(type,variant){if(type==='restoredSword')return 'Restored sword';const family=itemFamily[type];if(!family)return T[type]?.[0]??type;const v=Number.isInteger(variant)?variant:itemDefaults[type]??0;return itemAtlasSpecs[family].names[v]??T[type]?.[0]??type}
-function objectName(o){if(o.type==='door')return (o.color??'blue')[0].toUpperCase()+(o.color??'blue').slice(1)+' door';if(o.type==='potion'&&(o.variant??0)===0)return 'Red potion · restores up to 8 HP immediately';if(o.type==='potion'&&o.variant===2)return 'Blue potion · restores up to 16 HP immediately';if(o.type==='chest')return o.opened?'Open gold chest':'Gold chest';return itemName(o.type,o.variant)}
+function itemName(type,variant){if(type==='monsterBook')return 'Monster Book';if(type==='wizardStaff')return 'Wizard’s staff';if(type==='restoredSword')return 'Restored sword';const family=itemFamily[type];if(!family)return T[type]?.[0]??type;const v=Number.isInteger(variant)?variant:itemDefaults[type]??0;return itemAtlasSpecs[family].names[v]??T[type]?.[0]??type}
+function objectName(o){if(o.type==='coinShrine')return 'Upgrade shrine: spend gold for HP, Attack, or Defense';if(o.type==='up'&&o.requires)return o.requires==='forge'?'Forge-sealed stairs':'Ward-sealed stairs';if(o.type==='forgeChest')return 'Forge Chest: needs the Forge Key from Floor 5';if(o.type==='wardBench')return 'Ward Bench: needs the Ward Core from Floor 9';if(o.type==='door'&&o.forgeRelease)return 'Forge vault door (red key or Forge Key)';if(o.type==='door')return (o.color??'blue')[0].toUpperCase()+(o.color??'blue').slice(1)+' door';if(o.type==='potion'&&(o.variant??0)===0)return 'Red potion · adds 5 HP immediately';if(o.type==='potion'&&o.variant===2)return 'Blue potion · adds 10 HP immediately';if(o.type==='chest')return o.opened?'Open gold chest':'Gold chest';return itemName(o.type,o.variant)}
 const doorArt=[tileArt("<rect x=\"0\" y=\"0\" width=\"16\" height=\"16\" fill=\"#234f7d\"/><rect x=\"1\" y=\"1\" width=\"14\" height=\"14\" fill=\"#579bd6\"/><rect x=\"2\" y=\"2\" width=\"12\" height=\"12\" fill=\"#3a79b6\"/><rect x=\"1\" y=\"1\" width=\"2\" height=\"1\" fill=\"#89c7f1\"/><rect x=\"13\" y=\"1\" width=\"2\" height=\"1\" fill=\"#89c7f1\"/><rect x=\"1\" y=\"14\" width=\"2\" height=\"1\" fill=\"#89c7f1\"/><rect x=\"13\" y=\"14\" width=\"2\" height=\"1\" fill=\"#89c7f1\"/><rect x=\"5\" y=\"6\" width=\"6\" height=\"4\" fill=\"#b8874d\"/><rect x=\"6\" y=\"5\" width=\"4\" height=\"6\" fill=\"#b8874d\"/><rect x=\"6\" y=\"6\" width=\"4\" height=\"3\" fill=\"#ffe1a0\"/><rect x=\"6\" y=\"6\" width=\"4\" height=\"2\" fill=\"#382b28\"/><rect x=\"7\" y=\"8\" width=\"2\" height=\"2\" fill=\"#382b28\"/>"),tileArt("<rect x=\"0\" y=\"0\" width=\"16\" height=\"16\" fill=\"#782f3b\"/><rect x=\"1\" y=\"1\" width=\"14\" height=\"14\" fill=\"#cc6370\"/><rect x=\"2\" y=\"2\" width=\"12\" height=\"12\" fill=\"#af4956\"/><rect x=\"1\" y=\"1\" width=\"2\" height=\"1\" fill=\"#f5949c\"/><rect x=\"13\" y=\"1\" width=\"2\" height=\"1\" fill=\"#f5949c\"/><rect x=\"1\" y=\"14\" width=\"2\" height=\"1\" fill=\"#f5949c\"/><rect x=\"13\" y=\"14\" width=\"2\" height=\"1\" fill=\"#f5949c\"/><rect x=\"5\" y=\"6\" width=\"6\" height=\"4\" fill=\"#b8874d\"/><rect x=\"6\" y=\"5\" width=\"4\" height=\"6\" fill=\"#b8874d\"/><rect x=\"6\" y=\"6\" width=\"4\" height=\"3\" fill=\"#ffe1a0\"/><rect x=\"6\" y=\"6\" width=\"4\" height=\"2\" fill=\"#382b28\"/><rect x=\"7\" y=\"8\" width=\"2\" height=\"2\" fill=\"#382b28\"/>"),tileArt("<rect x=\"0\" y=\"0\" width=\"16\" height=\"16\" fill=\"#265a42\"/><rect x=\"1\" y=\"1\" width=\"14\" height=\"14\" fill=\"#58a87b\"/><rect x=\"2\" y=\"2\" width=\"12\" height=\"12\" fill=\"#3e8661\"/><rect x=\"1\" y=\"1\" width=\"2\" height=\"1\" fill=\"#93d4ad\"/><rect x=\"13\" y=\"1\" width=\"2\" height=\"1\" fill=\"#93d4ad\"/><rect x=\"1\" y=\"14\" width=\"2\" height=\"1\" fill=\"#93d4ad\"/><rect x=\"13\" y=\"14\" width=\"2\" height=\"1\" fill=\"#93d4ad\"/><rect x=\"5\" y=\"6\" width=\"6\" height=\"4\" fill=\"#b8874d\"/><rect x=\"6\" y=\"5\" width=\"4\" height=\"6\" fill=\"#b8874d\"/><rect x=\"6\" y=\"6\" width=\"4\" height=\"3\" fill=\"#ffe1a0\"/><rect x=\"6\" y=\"6\" width=\"4\" height=\"2\" fill=\"#382b28\"/><rect x=\"7\" y=\"8\" width=\"2\" height=\"2\" fill=\"#382b28\"/>")];
 function itemPlaceholder(family,index){if(family==='doors')return doorArt[index]??doorArt[0];const colors={potions:['#e56b73','#68c983','#5aa8ef','#efcf63'],book:['#db5a62'],keys:['#5aa8ef','#e56b73','#68c983','#e6c56a'],swords:['#b8c7dc','#cad4e2','#b6c4d8','#e6c56a','#71d8ed','#bf8bef'],doors:['#5aa8ef','#e56b73','#68c983'],chests:['#e6c56a','#d9b44f','#e6c56a']},glyph={potions:'P',book:'B',keys:'K',swords:index===0?'†':'S',doors:'D',chests:index===2?'O':'C'}[family],c=colors[family][index];return tileArt('<rect x="1" y="1" width="14" height="14" rx="2" fill="#202b40" stroke="'+c+'" stroke-width="1.5"/><text x="8" y="12" text-anchor="middle" font-size="10" font-family="sans-serif" font-weight="bold" fill="'+c+'">'+glyph+'</text>')}
 function itemVariantIndex(o){if(o.type==='chest'&&o.opened)return 2;if(o.type==='door')return ({blue:0,red:1,green:2}[o.color??'blue']??0);return Number.isInteger(o.variant)?o.variant:itemDefaults[o.type]??0}
-function itemImage(o){const family=itemFamily[o.type];if(!family)return art[o.type];const variant=itemVariantIndex(o);if(variant===null)return art[o.type];const crop=itemAtlas[family]?.cells.find(c=>c.index===variant)?.src;if(crop)return crop;if(o.type==='door')return doorArt[variant]??doorArt[0];if(!Number.isInteger(o.variant)&&!o.color&&!o.opened&&art[o.type])return art[o.type];return itemPlaceholder(family,variant)}
+function itemImage(o){
+if(o.type==='coinShrine')return tileArt('<path fill="#312844" d="M2 2h12v2h1v9h-1v2H2v-2H1V4h1z"/><path fill="#9c7450" d="M3 4h10v2H3zM3 10h10v3H3z"/><path fill="#ffcf72" d="M7 4h2v2h2v3H9v2H7V9H5V6h2z"/>');
+if(o.type==='ironSentinel'||o.type==='wardSentinel')return absoluteSentinelArt(o.type);
+if(o.type==='forgeKey')return tileArt('<path fill="#503035" d="M2 2h7v2h2v5h-2v2H7v3H2v-3h2V8H2z"/><path fill="#ffad59" d="M3 3h5v2h2v3H8v2H6v3H3v-1h2V7H3z"/><path fill="#622f44" d="M5 5h3v2H5z"/>');
+if(o.type==='wardCore')return tileArt('<path fill="#263049" d="M7 1h2v2h2v2h2v2h2v2h-2v2h-2v2H9v2H7v-2H5v-2H3V9H1V7h2V5h2V3h2z"/><path fill="#75e0dc" d="M7 3h2v2h2v2h2v2h-2v2H9v2H7v-2H5V9H3V7h2V5h2z"/><path fill="#e8fff2" d="M7 5h2v3H6V7h1z"/>');
+if(o.type==='wardBench')return art.armorPlate;const family=itemFamily[o.type];if(!family)return art[o.type];const variant=itemVariantIndex(o);if(variant===null)return art[o.type];const crop=itemAtlas[family]?.cells.find(c=>c.index===variant)?.src;if(crop)return crop;if(o.type==='door')return doorArt[variant]??doorArt[0];if(!Number.isInteger(o.variant)&&!o.color&&!o.opened&&art[o.type])return art[o.type];return itemPlaceholder(family,variant)}
 function inventoryRow(value,slot){
   const li=make('li');if(typeof value==='string'){li.textContent=value;return li}
   const img=make('img');img.src=itemImage(value);img.alt='';img.className='inventory-icon';
   const name=itemName(value.type,value.variant);li.append(img,make('span',(slot&&slot!==name?slot+' · ':'')+name));return li;
 }
+const hudHeart=tileArt('<path fill="#682136" d="M2 3h5v1h2V3h5v1h1v6h-1v1h-1v1h-1v1h-1v1h-1v1H6v-1H5v-1H4v-1H3v-1H2v-1H1V4h1z"/><path fill="#f25168" d="M3 4h3v1h2v1h1V5h2V4h2v1h1v4h-1v1h-1v1h-1v1h-1v1H8v1H7v-1H6v-1H5v-1H4v-1H3V9H2V5h1z"/><path fill="#ffacb8" d="M3 5h3v1H4v2H3z"/>');
+const hudKeyVariants={'blue-key':0,'red-key':1,'green-key':2,'chest-key':3};
+function renderHudIcons(){
+  for(const slot of document.querySelectorAll('[data-hud-icon]')){
+    const kind=slot.dataset.hudIcon,img=slot.firstElementChild;
+    const src=kind==='hp'?hudHeart:kind==='attack'?itemImage({type:'sword',variant:1}):kind==='defense'?art.shield:kind==='gold'?'assets/items/token-coin-1283499-16px.png':itemImage({type:'key',variant:hudKeyVariants[kind]});
+    if(src&&img.getAttribute('src')!==src)img.src=src;
+  }
+}
 function renderInventory(run){
+  renderHudIcons();
   $('playItems').replaceChildren(...run.items.map(item=>inventoryRow(item)));
   const rows=[];if(run.gear.sword)rows.push(inventoryRow(run.gear.sword,'Sword'));
   if(run.gear.shield)rows.push(inventoryRow(run.gear.shield,'Shield'));
@@ -121,7 +448,7 @@ const seed=expandTowerTo13({version:1,floors:[
 // Floor 0 is the only guide lobby. A legacy key remains a blue regular key.
 starter(0,['###########','#####.#####','##.......##','##.......##','##.......##','##.......##','##.......##','##.......##','##.......##','#####.#####','###########'],[[6,2,'up',[1,7,11]],[6,10,'spawn'],[8,8,'guide'],[4,7,'key',null,0],[6,9,'brokenSword',null,0]]),
 // Floor 1: a reachable stair spine, four genuine treasure rooms and visible return rewards.
-galleryFloor(["#############","#....###....#","#....#.#....#","#...........#","#....#.#....#","######.######","#....#.....##","#.......##.##","#....#.#....#","#....#.#....#","#....#.#....#","########....#","#############"],[[7,11,"down",[0,6,2]],[7,3,"up",[2,6,10]],[7,10,"potion",null,0],[7,9,"slime"],[7,7,"key",null,0],[7,5,"potion",null,0],[6,4,"door",null,1,{"color":"red"}],[5,4,"strongSkeleton"],[3,3,"bat"],[3,4,"key",null,0],[3,2,"key",null,2],[4,5,"key",null,1],[4,2,"potion",null,0],[3,5,"potion",null,2],[5,5,"potion",null,0],[8,4,"door",null,2,{"color":"green"}],[9,4,"strongSkeleton"],[11,3,"bat"],[11,5,"slime"],[11,2,"key",null,0],[11,4,"key",null,1],[10,5,"key",null,2],[10,2,"potion",null,2],[10,4,"potion",null,0],[9,5,"potion",null,2],[6,8,"door",null,0,{"color":"blue"}],[5,8,"bat"],[4,8,"skeleton"],[3,8,"key",null,1],[3,10,"key",null,2],[5,7,"potion",null,0],[2,7,"potion",null,0],[4,11,"potion",null,2],[11,9,"door",null,1,{"color":"red"}],[10,9,"strongSkeleton"],[11,10,"stoneGolem"],[9,9,"key",null,0],[9,10,"key",null,2],[10,12,"key",null,0],[9,11,"potion",null,0],[12,12,"potion",null,2],[10,10,"armorPlate"]]),
+galleryFloor(["#############","#....###....#","#....#.#....#","#...........#","#....#.#....#","######.######","#....#.....##","#.......##.##","#....#.#....#","#....#.#....#","#....#.#....#","########....#","#############"],[[7,11,"down",[0,6,2]],[7,3,"up",[2,6,10]],[7,10,"potion",null,0],[7,9,"slime"],[7,7,"key",null,0],[7,5,"potion",null,0],[6,4,"door",null,1,{"color":"red"}],[5,4,"strongSkeleton"],[3,3,"bat"],[3,4,"key",null,0],[3,2,"key",null,2],[4,5,"key",null,1],[4,2,"potion",null,0],[3,5,"potion",null,2],[5,5,"potion",null,0],[8,4,"door",null,2,{"color":"green"}],[9,4,"strongSkeleton"],[11,3,"bat"],[11,5,"slime"],[11,2,"key",null,0],[11,4,"key",null,1],[10,5,"key",null,2],[10,2,"potion",null,2],[10,4,"potion",null,0],[9,5,"potion",null,2],[6,8,"door",null,0,{"color":"blue"}],[5,8,"goblin"],[4,8,"skeleton"],[3,8,"key",null,1],[3,10,"key",null,2],[5,7,"potion",null,0],[2,7,"potion",null,0],[4,11,"potion",null,2],[11,9,"door",null,1,{"color":"red"}],[10,9,"strongSkeleton"],[11,10,"stoneGolem"],[9,9,"key",null,0],[9,10,"key",null,2],[10,12,"key",null,0],[9,11,"potion",null,0],[12,12,"potion",null,2],[10,10,"armorPlate"]]),
 // Floor 2: a guaranteed west-pocket blue key precedes the required blue lock; chest is for a later return.
 starter(2,routeGrid(['6,2 6,3 6,4 6,5 6,6 6,7 6,8 6,9 6,10','6,8 5,8 4,8 4,7','6,9 7,9 8,9','6,7 7,7 8,7 9,7 9,6 9,5 9,4','6,6 6,5']),[[6,10,'down',[1,7,3]],[6,2,'up',[3,6,10]],[4,8,'key',null,0],[6,5,'door',null,0,{color:'blue'}],[6,8,'potion',null,0],[6,6,'potion',null,2],[8,9,'chest',null,0,{reward:'shield'}],[8,7,'door',null,1,{color:'red'}],[9,6,'strongSkeleton'],[9,5,'potion',null,0],[9,4,'potion',null,2],[6,4,'key',null,1],[6,3,'whetstone'],[4,7,'guide',null,null,{text:'The west pocket holds the key for the blue stair-lock. The east red door hides a strong guard; leave it and the gold chest for a return with better gear.'}]]),
 // Floor 3: safe-west or risky-east routes reconverge at the guaranteed red key; both side caches are optional.
@@ -148,15 +475,273 @@ starter(12,routeGrid(['6,2 6,3 6,4 6,5 6,6 6,7 6,8 6,9 6,10','6,7 7,7 8,7 9,7 9,
 starter(13,routeGrid(['6,2 6,3 6,4 6,5 6,6 6,7 6,8 6,9 6,10','6,6 7,6 8,6','6,8 5,8']),[[6,10,'down',[12,6,2]],[6,9,'potion',null,0],[6,6,'lizardBoss'],[8,6,'shortcut',[0,7,8],null,{enabled:false}],[5,8,'potion',null,2],[6,2,'demoComplete']])
 ]});
 
-function normalize(d){if(!d||d.version!==1||!Array.isArray(d.floors)||!d.floors.length||d.floors.length>100)throw Error('Not a Mota Tower project (version 1).');let seen=new Set();return {version:1,floors:d.floors.map(f=>{const w=sizeOf(f),n=w*w;if(!f||![11,13].includes(w)||!Number.isInteger(f.id)||f.id<0||f.id>999||seen.has(f.id)||!Array.isArray(f.terrain)||f.terrain.length!==n||f.terrain.some(x=>x!==0&&x!==1)||!f.objects||Array.isArray(f.objects)||typeof f.objects!=='object')throw Error('Invalid floor or grid.');seen.add(f.id);const objects={};for(const [k,o] of Object.entries(f.objects)){if(!/^(0|[1-9][0-9]*)$/.test(k)||Number(k)>=n||f.terrain[k]!==0||!o||!Object.hasOwn(T,o.type))throw Error('Invalid object on Floor '+f.id+'.');const e={type:o.type};if(o.variant!==undefined){const family=itemFamily[o.type],spec=family&&itemAtlasSpecs[family],allowed=spec?(spec.available??Array.from({length:spec.count},(_,n)=>n)):[];if(o.type==='chest'&&o.opened)allowed.push(2);if(!Number.isInteger(o.variant)||!allowed.includes(o.variant))throw Error('Invalid item variant on Floor '+f.id+'.');e.variant=o.variant}if(o.to!==undefined){if(!['up','down','shortcut'].includes(o.type)||!Array.isArray(o.to)||o.to.length!==3||o.to.some(x=>!Number.isInteger(x))||o.to[0]<0||o.to[0]>999||o.to.slice(1).some(x=>x<1||x>13))throw Error('Invalid link.');e.to=o.to.slice()}if(o.type==='door'&&o.color!==undefined){if(!['blue','red','green'].includes(o.color))throw Error('Invalid door color.');e.color=o.color}if(o.type==='chest'){e.opened=!!o.opened;if(o.reward!==undefined){if(!['shield','whetstone','armorPlate'].includes(o.reward))throw Error('Invalid chest reward.');e.reward=o.reward}}if(o.type==='shortcut')e.enabled=!!o.enabled;if(o.text!==undefined&&['guide','demoComplete'].includes(o.type)&&typeof o.text==='string')e.text=o.text.slice(0,220);objects[k]=e}const out={id:f.id,terrain:f.terrain.slice(),objects};if(w!==W)out.size=w;for(const [field,max,blocked] of [['wallVariants',42,0],['floorVariants',40,1]]){if(f[field]===undefined)continue;if(!f[field]||Array.isArray(f[field])||typeof f[field]!=='object')throw Error('Invalid '+field+' on Floor '+f.id+'.');const variants={};for(const [k,v] of Object.entries(f[field])){if(!/^(0|[1-9][0-9]*)$/.test(k)||Number(k)>=n||f.terrain[k]===blocked||!Number.isInteger(v)||v<0||v>=max)throw Error('Invalid '+field+' entry on Floor '+f.id+'.');variants[k]=v}if(Object.keys(variants).length)out[field]=variants}return out}).sort((a,b)=>a.id-b.id)}}
-let doc=clone(seed),bootMessage='';try{const raw=localStorage.getItem(KEY);if(raw)doc=normalize(JSON.parse(raw))}catch{bootMessage='Autosave could not be read. Showing the starter maps.'}
+function normalize(d){if(!d||d.version!==1||!Array.isArray(d.floors)||!d.floors.length||d.floors.length>100)throw Error('Not a Mota Tower project (version 1).');let seen=new Set();return {version:1,floors:d.floors.map(f=>{const w=sizeOf(f),n=w*w;if(!f||![11,13].includes(w)||!Number.isInteger(f.id)||f.id<0||f.id>999||seen.has(f.id)||!Array.isArray(f.terrain)||f.terrain.length!==n||f.terrain.some(x=>x!==0&&x!==1)||!f.objects||Array.isArray(f.objects)||typeof f.objects!=='object')throw Error('Invalid floor or grid.');seen.add(f.id);const objects={};for(const [k,o] of Object.entries(f.objects)){if(!/^(0|[1-9][0-9]*)$/.test(k)||Number(k)>=n||f.terrain[k]!==0||!o||!Object.hasOwn(T,o.type))throw Error('Invalid object on Floor '+f.id+'.');const e={type:o.type};if(f.id===0&&o.type==='guide'&&o.stageOpening===true)e.stageOpening=true;if(o.variant!==undefined){const family=itemFamily[o.type],spec=family&&itemAtlasSpecs[family],allowed=spec?(spec.available??Array.from({length:spec.count},(_,n)=>n)):[];if(o.type==='chest'&&o.opened)allowed.push(2);if(!Number.isInteger(o.variant)||!allowed.includes(o.variant))throw Error('Invalid item variant on Floor '+f.id+'.');e.variant=o.variant}if(o.to!==undefined){if(!['up','down','shortcut'].includes(o.type)||!Array.isArray(o.to)||o.to.length!==3||o.to.some(x=>!Number.isInteger(x))||o.to[0]<0||o.to[0]>999||o.to.slice(1).some(x=>x<1||x>13))throw Error('Invalid link.');e.to=o.to.slice()}if(o.type==='up'&&o.requires!==undefined){if(!['forge','ward'].includes(o.requires))throw Error('Invalid stair seal');e.requires=o.requires}if(o.type==='door'&&o.color!==undefined){if(!['blue','red','green'].includes(o.color))throw Error('Invalid door color.');e.color=o.color;if(o.color==='red'&&o.forgeRelease===true)e.forgeRelease=true}if(o.type==='chest'){e.opened=!!o.opened;if(o.reward!==undefined){if(!['shield','whetstone','armorPlate'].includes(o.reward))throw Error('Invalid chest reward.');e.reward=o.reward}}if(o.type==='shortcut')e.enabled=!!o.enabled;if(o.text!==undefined&&['guide','demoComplete'].includes(o.type)&&typeof o.text==='string')e.text=o.text.slice(0,220);objects[k]=e}const out={id:f.id,terrain:f.terrain.slice(),objects};if(w!==W)out.size=w;for(const [field,max,blocked] of [['wallVariants',42,0],['floorVariants',40,1]]){if(f[field]===undefined)continue;if(!f[field]||Array.isArray(f[field])||typeof f[field]!=='object')throw Error('Invalid '+field+' on Floor '+f.id+'.');const variants={};for(const [k,v] of Object.entries(f[field])){if(!/^(0|[1-9][0-9]*)$/.test(k)||Number(k)>=n||f.terrain[k]===blocked||!Number.isInteger(v)||v<0||v>=max)throw Error('Invalid '+field+' entry on Floor '+f.id+'.');variants[k]=v}if(Object.keys(variants).length)out[field]=variants}return out}).sort((a,b)=>a.id-b.id)}}
+// Preserve the stair and boss-shortcut destinations so existing tower links still work.
+const originalEntrance=seed.floors.find(f=>f.id===0);
+const entrance=starter(0,[
+  '#############',
+  '#############',
+  '#####...#####',
+  '##.........##',
+  '##..#...#..##',
+  '##.........##',
+  '#...........#',
+  '#..##...##..#',
+  '#...........#',
+  '###.......###',
+  '####.....####',
+  '#####...#####',
+  '#############'
+],[[7,3,'up',[1,7,11]],[7,11,'spawn'],[10,6,'guide'],[4,7,'key',null,0],[7,9,'brokenSword',null,0]]);
+entrance.wallVariants={};entrance.floorVariants={};
+for(let i=0;i<169;i++){
+ const [x,y]=pos(i,entrance);
+ if(entrance.terrain[i]){
+   entrance.wallVariants[i]=y===1?(x===1?21:x===13?23:22):y===13?(x===1?35:x===13?37:36):x===1?28:x===13?30:1;
+ }else{
+   const dais=(y<=4&&x>=6&&x<=8)||(y===6&&x>=9&&x<=11);
+   entrance.floorVariants[i]=dais?37:x===7?13:(x*7+y*3)%13===0?16:8;
+ }
+}
+const openingRoom=clone(entrance);
+// A one-tile choke point and a small alcove for the wizard to step aside.
+function openingTile(x,y,wall,variant){
+ const i=index(x,y,openingRoom);openingRoom.terrain[i]=wall?1:0;
+ if(wall){delete openingRoom.floorVariants[i];openingRoom.wallVariants[i]=variant}
+ else{delete openingRoom.wallVariants[i];openingRoom.floorVariants[i]=variant}
+}
+for(let x=3;x<=11;x++){if(x!==7)openingTile(x,4,true,1);if(x!==7&&x!==8)openingTile(x,5,true,1)}
+openingTile(7,4,false,37);openingTile(7,5,false,13);openingTile(8,5,false,37);openingTile(8,6,true,1);
+delete openingRoom.objects[index(4,7,openingRoom)];delete openingRoom.objects[index(7,9,openingRoom)];delete openingRoom.objects[index(10,6,openingRoom)];
+openingRoom.objects[index(7,5,openingRoom)]={type:'guide',stageOpening:true};
+seed.floors[seed.floors.indexOf(originalEntrance)]=openingRoom;
+// Stage 1 route and room polish. Apply only to unchanged starter maps on load.
+const beforeStagePolish=new Map([3,5,6,7,8,9,10,11,12,13].map(id=>[id,clone(seed.floors.find(f=>f.id===id))]));
+function refineStageFloor(f){
+  function pave(points,variant){
+    f.floorVariants??={};
+    for(const [x,y] of points){
+      const k=index(x,y,f);f.terrain[k]=0;
+      if(f.wallVariants)delete f.wallVariants[k];
+      f.floorVariants[k]=variant;
+    }
+  }
+  function place(x,y,type,variant){
+    const k=index(x,y,f);if(f.terrain[k]||f.objects[k])throw Error('Invalid Stage 1 placement on Floor '+f.id);
+    f.objects[k]=variant===undefined?{type}:{type,variant};
+  }
+  function shift(x,y,nx,ny,variant=8){
+    const from=index(x,y,f),to=index(nx,ny,f);
+    if(!f.objects[from]||f.objects[to])throw Error('Invalid Stage 1 move on Floor '+f.id);
+    pave([[nx,ny]],variant);f.objects[to]=f.objects[from];delete f.objects[from];
+  }
+  if(f.id===3){
+    shift(7,10,8,10);
+  }else if(f.id===5){
+    // West bypass: one fight or one green key; exits just below the whetstone.
+    pave([[6,10],[5,10],[4,10],[4,9],[4,8],[4,7],[5,7],[6,7],[5,6],[4,6],[5,5]],8);
+    place(4,8,'skeleton');place(4,6,'potion',0);place(5,5,'potion',0);shift(7,5,8,5);
+  }else if(f.id===6){
+    shift(7,10,8,10);shift(7,4,8,4);
+  }else if(f.id===7){
+    shift(6,3,6,4);shift(7,4,8,4);
+  }else if(f.id===8){
+    // West bypass saves red; golem holds a small healing pocket.
+    pave([[6,10],[5,10],[4,10],[4,9],[4,8],[4,7],[5,7],[5,6],[4,6]],13);
+    place(4,8,'stoneGolem');place(4,6,'potion',0);shift(7,10,6,11,13);
+  }else if(f.id===9){
+    shift(7,7,8,7);
+  }else if(f.id===10){
+    // Blue opens both routes. Pay red or use the west vault and fight its guardian.
+    pave([[6,9],[5,9],[4,9],[4,8],[4,7],[5,7],[6,7],[4,6],[5,6]],16);
+    place(4,8,'stoneGolem');place(4,6,'potion',0);shift(7,7,8,6,16);
+  }else if(f.id===11){
+    shift(7,10,8,10);shift(7,8,8,7);
+  }else if(f.id===12){
+    shift(7,5,8,5);
+  }else if(f.id===13){
+    // Flare the foyer and upper landing, keeping the boss on the only crossing.
+    pave([[5,8],[6,8],[8,8],[9,8],[5,9],[6,9],[8,9],[9,9],[5,10],[6,10],[8,10],[9,10]],8);
+    pave([[6,4],[8,4],[6,5],[8,5],[6,6],[8,6],[7,4],[7,5],[7,6],[7,7],[7,8]],37);
+    place(9,10,'potion',0);
+  }
+  return f;
+}
+for(const id of beforeStagePolish.keys())refineStageFloor(seed.floors.find(f=>f.id===id));
+function upgradeStockStagePolish(tower){
+  for(const f of tower.floors){
+    const old=beforeStagePolish.get(f.id);
+    if(old&&JSON.stringify(normalize({version:1,floors:[old]}).floors[0])===JSON.stringify(f))refineStageFloor(f);
+  }
+}
+function upgradeStockEntrance(tower){
+ const idx=tower.floors.findIndex(f=>f.id===0);
+ if(idx<0)return false;
+ const f=tower.floors[idx],old=normalize({version:1,floors:[originalEntrance]}).floors[0];
+ // Never touch a customized Floor 0 or a tower with different incoming destinations.
+ const previous=normalize({version:1,floors:[entrance]}).floors[0];
+ if(JSON.stringify(f)!==JSON.stringify(old)&&JSON.stringify(f)!==JSON.stringify(previous))return false;
+ if(tower.floors.some(g=>Object.values(g.objects).some(o=>o.to?.[0]===0&&
+   (!within(openingRoom,o.to[1],o.to[2])||openingRoom.terrain[index(o.to[1],o.to[2],openingRoom)]))))return false;
+ tower.floors[idx]=clone(openingRoom);
+ return true;
+}
+
+const preRedesign=new Map(seed.floors.filter(f=>f.id>=1&&f.id<=13).map(f=>[f.id,clone(f)]));
+// A door occupies the gap in a wall. Rooms, blockers and rewards are authored as tiles.
+const towerRooms=[[2,"The Split Guard",["###########","#####U#####","#####.#####","#p...w....#","##B#####b##","#..H.#.s..#","#Cu..#b.s.#","#....r..h.#","##.k...h.##","####.D.####","###########"]],
+ [3,"The Red Vault",["###########","####.U.####","#.h....b..#","#..###....#","#..#Hq#.k.#","#s.#.a#...#","#..##R#...#","#.......p.#","#.t..g..s.#","####.D.####","###########"]],
+ [4,"The Golem Fork",["###########","####.U.####","#..H...a..#","#.s..w....#","##G#####o##","#..k..b...#","#...###.u.#","#.p.###...#","#h.g...t..#","####.D.####","###########"]],
+ [5,"The Long Loop",["###########","####.U.####","#..wg..a..#","#....###.##","##R###....#","#..p#..t..#","#.s.#..h..#","#...###.###","#.h..ub...#","####.D.####","###########"]],
+ [6,"The Crossed Locks",["###########","####.U.####","#..a....H.#","#H...t....#","##B#####R##","#..s....b.#","#......s..#","####G##t###","#p.g...h..#","###..D.kr##","###########"]],
+ [7,"The Armory",["###########","####.U.####","#...w..q..#","#.a..o..H.#","#....#....#","#s.#####u##","#..k....t.#","#..##..##.#","#.r....p..#","####.D.####","###########"]],
+ [8,"The Twin Caches",["###########","####.U.####","#..h....w.#","#..s.t....#","##G#####B##","#...#....a#","#.g.#..k..#","#.H.......#","#b.....p..#","####.D.####","###########"]],
+ [9,"The Bent Hall",["###########","####.U.####","#.....a...#","#..####...#","#.t#q...u.#","#..#C#o...#","#.p#.#....#","#..#R##h###","#.br...H..#","####.D.####","###########"]],
+ [10,"The Lizard's Stores",["###########","####.U.####","#.H.bw....#","#....###u.#","##R###.#o##","#.s..C.#..#","#.tk.#.#b.#","#....#....#","#...r..hp.#","####.D.####","###########"]],
+ [11,"The Last Lock",["###########","####.U.####","#...a..w..#","#.H......u#","##B#####o##","#....#....#","#.t..#gp..#","#.u.......#","#.h.......#","####.D.####","###########"]],
+ [12,"The Antechamber",["###########","####.U.####","#.h...a...#","#....w....#","##G#####o##","#.p..q#####","#.a...RC..#","#...#######","#tr.g..H..#","####.D.####","###########"]],
+ [13,"The Stone-Eater's Den",["###########","####.S.####","#...h...X.#","#.........#","#####L#####","#.........#","#.b.....t.#","#..#...##.#","#...h...o.#","####.D.####","###########"]]];
+const towerLegend={"D":["down"],"U":["up"],"S":["demoComplete"],"X":["shortcut"],"L":["lizardBoss"],"B":["door",0,"blue"],"R":["door",1,"red"],"G":["door",2,"green"],"k":["key",0],"r":["key",1],"g":["key",2],"q":["key",3],"h":["potion",0],"H":["potion",2],"p":["potion",0],"w":["whetstone"],"a":["armorPlate"],"C":["chest",0],"s":["slime"],"b":["bat"],"u":["goblin"],"t":["skeleton"],"o":["stoneGolem"]};
+function makeTowerRoom(id,rows){
+ const stageObjects=[];
+ for(let j=0;j<rows.length;j++)for(let i=0;i<rows[j].length;i++){
+   const [type,variant,color]=towerLegend[rows[j][i]]??[];
+   if(!type)continue;
+   const link=type==='down'?[id-1,7,3]:type==='up'?[id+1,7,11]:type==='shortcut'?[0,8,9]:null;
+   const reward=({2:'shield',9:'armorPlate',10:'whetstone',12:'armorPlate'})[id];
+   const extra=color?{color}:type==='chest'?{reward}:type==='shortcut'?{enabled:false}:null;
+   stageObjects.push([i+2,j+2,type,link,variant,extra]);
+ }
+ const f=starter(id,['#############',...rows.map(row=>'#'+row+'#'),'#############'],stageObjects);
+ f.floorVariants={};f.wallVariants={};
+ for(let i=0;i<f.terrain.length;i++){
+  const [x,y]=pos(i,f);
+  if(f.terrain[i])f.wallVariants[i]=y===1?(x===1?21:x===13?23:22):y===13?(x===1?35:x===13?37:36):x===1?28:x===13?30:1;
+  else f.floorVariants[i]=y<=4&&Math.abs(x-7)<=1||y>=10&&Math.abs(x-7)<=1?13:id===13&&y<7?37:(x*13+y*7+id)%11===0?16:8;
+ }
+ return f;
+}
+function improveFirstFloor(f){
+ const at=(x,y)=>index(x,y,f);
+ const move=(x,y,nx,ny)=>{f.objects[at(nx,ny)]=f.objects[at(x,y)];delete f.objects[at(x,y)]};
+ move(7,10,8,8); // keep the lower stair landing empty, not on a potion
+ move(10,10,10,11);move(11,10,10,10);move(10,9,11,10);
+ for(const x of [10,12]){const i=at(x,9);f.terrain[i]=1;delete f.floorVariants[i];f.wallVariants[i]=1}
+ return f;
+}
+seed.floors[1]=improveFirstFloor(clone(seed.floors[1]));
+const beforeBookFloor=clone(seed.floors[1]);
+function placeMonsterBook(f){
+ const alcove=index(6,10,f),back=index(5,10,f);
+ if(!f.terrain[alcove]||f.terrain[back]||f.objects[alcove]||f.objects[back])throw Error('Monster Book alcove would alter occupied tiles');
+ f.terrain[alcove]=0;delete f.wallVariants[alcove];f.floorVariants[alcove]=13;f.objects[alcove]={type:'monsterBook',variant:0};
+ f.terrain[back]=1;delete f.floorVariants[back];f.wallVariants[back]=1;
+}
+placeMonsterBook(seed.floors[1]);
+for(const [id,,rows] of towerRooms)seed.floors[id]=makeTowerRoom(id,rows);
+
+const stockBeforeRouteRework=new Map(seed.floors.filter(f=>[3,5,6,7,9,10].includes(f.id)).map(f=>[f.id,clone(f)]));
+function deepenStageOne(){
+ const f=id=>seed.floors.find(g=>g.id===id);
+ const put=(id,x,y,o,replace=null)=>{
+  const floor=f(id),i=index(x,y,floor),old=floor.objects[i];
+  if(floor.terrain[i]||(old?.type??null)!==replace)throw Error('Unexpected object for route rework on Floor '+id+' at '+x+','+y);
+  if(o)floor.objects[i]=o;else delete floor.objects[i];
+ };
+ put(3,7,6,{type:'forgeChest'},'key');
+ put(3,7,8,{type:'door',variant:1,color:'red',forgeRelease:true},'door');
+ put(3,3,9,{type:'key',variant:1});
+ put(3,11,7,{type:'key',variant:3});
+ put(5,10,4,{type:'strongSkeleton'});
+ put(5,11,4,{type:'forgeKey'});
+ put(6,7,3,{type:'up',to:[7,7,11],requires:'forge'},'up');
+ put(7,11,5,{type:'wardBench'});
+ put(9,6,6,{type:'wardCore'},'key');
+ put(9,6,7,null,'chest');
+ put(9,3,5,{type:'chest',variant:0,reward:'armorPlate'});
+ put(9,11,8,{type:'key',variant:3});
+ put(9,7,6,{type:'skeleton'});
+ put(10,7,3,{type:'up',to:[11,7,11],requires:'ward'},'up');
+}
+deepenStageOne();
+
+
+const stockBeforePuzzle=new Map(seed.floors.filter(f=>[1,3,5,6,7,9,10,11].includes(f.id)).map(f=>[f.id,clone(f)]));
+function installPuzzleStage(){
+ const f=id=>seed.floors.find(v=>v.id===id);
+ function paint(id,x,y,isWall){
+  const g=f(id),i=index(x,y,g);
+  if(g.objects[i])throw Error('Cannot paint over object on Floor '+id+' at '+x+','+y);
+  g.terrain[i]=isWall?1:0;
+  if(isWall){delete g.floorVariants[i];g.wallVariants[i]=1}
+  else{delete g.wallVariants[i];g.floorVariants[i]=13}
+ }
+ function put(id,x,y,type){const g=f(id),i=index(x,y,g);if(g.terrain[i]||g.objects[i])throw Error('Cannot place '+type+' on Floor '+id+' at '+x+','+y);g.objects[i]={type}}
+ function move(id,x,y,nx,ny){const g=f(id),a=index(x,y,g),b=index(nx,ny,g);if(!g.objects[a]||g.terrain[b]||g.objects[b])throw Error('Invalid move on Floor '+id);g.objects[b]=g.objects[a];delete g.objects[a]}
+ // At the gallery: trade HP on the center path, or approach the west rooms and spend a blue key to come out above it.
+ paint(1,5,10,false);
+ paint(1,6,7,false);
+ move(1,6,8,6,7);
+ paint(1,6,8,true);
+ put(3,8,9,'coinShrine');
+ put(11,10,9,'coinShrine');
+ put(3,9,10,'bat');
+ // A combat check replaces each hard-coded fetch seal. The lower-floor gear quests remain optional.
+ for(const [id,kind] of [[6,'ironSentinel'],[10,'wardSentinel']]){
+  const g=f(id);if(id===10){move(10,6,4,9,4);move(10,7,4,5,4);for(const x of [7,8,9])paint(10,x,5,false);}delete g.objects[index(7,3,g)].requires;
+  for(const x of [6,8])for(const y of [3,4])paint(id,x,y,true);
+  put(id,7,4,kind);
+  // Leave the stair landing free of pickups and enemies; place the sentinels one tile lower instead.
+  const a=index(7,4,g),b=index(7,5,g);
+  if(g.objects[b]){const open=[9,5,8,4,10].map(x=>index(x,4,g)).find(i=>g.terrain[i]===0&&!g.objects[i]);if(open===undefined)throw Error('Cannot relocate stair reward');g.objects[open]=g.objects[b]}
+  g.objects[b]=g.objects[a];delete g.objects[a];
+  for(const x of [6,8]) if(!g.objects[index(x,4,g)])paint(id,x,4,true);
+ }
+}
+installPuzzleStage();
+
+function upgradeStockRedesign(tower){
+ const canonical=f=>JSON.stringify(normalize({version:1,floors:[f]}).floors[0]);
+ const skip=new Set();
+ const matchesStock=(f,id)=>f&&[preRedesign.get(id),stockBeforeRouteRework.get(id),stockBeforePuzzle.get(id),seed.floors[id],id===1?beforeBookFloor:null]
+   .filter(Boolean).some(candidate=>canonical(f)===canonical(candidate));
+ // Never install a stair seal without its matching item and reward on a compatible map.
+ for(const bundle of [[3,5,6],[7,9,10]]){
+   if(!bundle.every(id=>matchesStock(tower.floors.find(f=>f.id===id),id)))for(const id of bundle)skip.add(id);
+ }
+ for(let i=0;i<tower.floors.length;i++){
+   const f=tower.floors[i];if(!skip.has(f.id)&&preRedesign.has(f.id)&&matchesStock(f,f.id))tower.floors[i]=clone(seed.floors[f.id]);
+ }
+}
+const stairExits=[[0,1],[-1,0],[1,0],[0,-1]];
+function adjacentStairLanding(f,i){
+ const [x,y]=pos(i,f);
+ for(const [dx,dy] of stairExits){
+   const a=x+dx,b=y+dy,j=index(a,b,f);
+   if(within(f,a,b)&&f.terrain[j]===0&&!f.objects[j])return {p:j,facing:dx<0?'west':dx>0?'east':dy<0?'north':'south'};
+ }
+ return null;
+}
+function startingPosition(f){
+ const objects=Object.entries(f.objects);
+ const spawn=objects.find(([,o])=>o.type==='spawn');
+ if(spawn)return Number(spawn[0]);
+ const down=objects.find(([,o])=>o.type==='down');
+ if(down){const landing=adjacentStairLanding(f,Number(down[0]));if(landing)return landing.p}
+ return f.terrain.findIndex((v,i)=>v===0&&!f.objects[i]);
+}
+
+let doc=clone(seed),bootMessage='';try{
+ const raw=localStorage.getItem(KEY);
+ if(raw){doc=normalize(JSON.parse(raw));upgradeStockEntrance(doc);upgradeStockStagePolish(doc);upgradeStockRedesign(doc)}
+}catch{bootMessage='Autosave could not be read. Showing the starter maps.'}
 let floorId=doc.floors[0].id,tool='select',chosen=-1,from=-1,preview=null,playSession=null,mode='play',undo=[],drag=null,combatFx=null;
 const activeRun=()=>mode==='preview'?preview:mode==='play'?playSession:null;
 const cur=()=>{const run=activeRun();return (run?.map??doc).floors.find(f=>f.id===(run?.floor??floorId))};
 const status=(s,b=false)=>{$('status').textContent=s;$('status').classList.toggle('error',b);const liveMessage=$('playMessage');if(liveMessage&&mode!=='edit'){liveMessage.textContent=s;liveMessage.classList.toggle('error',b)}};
 function save(){try{localStorage.setItem(KEY,JSON.stringify(doc));return true}catch{return false}}
 function change(fn,msg){const prev=JSON.stringify(doc);fn();if(prev===JSON.stringify(doc))return;undo.push(prev);if(undo.length>60)undo.shift();const ok=save();render();status(msg+(ok?'':' Browser autosave unavailable; use Export tower.'),!ok)}
-function act(i){const f=cur(),run=activeRun();if(mode!=='edit'){const [p,q]=pos(run.p,f),[x,y]=pos(i,f);if(Math.abs(p-x)+Math.abs(q-y)===1)step(x-p,y-q);else if(enemy[f.objects[i]?.type])showCombatPreview(i);else status('Move one tile at a time. Tap an adjacent tile to walk.');return}
+function act(i){const f=cur(),run=activeRun();if(mode!=='edit'){const [p,q]=pos(run.p,f),[x,y]=pos(i,f);if(Math.abs(p-x)+Math.abs(q-y)===1)requestWalk([x-p,y-q]);else if(enemy[f.objects[i]?.type])showCombatPreview(i);else status('Move one tile at a time. Tap an adjacent tile to walk.');return}
 if(tool==='select'){if(from>=0&&i!==from){relocate(from,i);return}chosen=i;from=Object.hasOwn(f.objects,i)?i:-1;render();return}
 chosen=i;if(tool==='floor'){paintTile(i,'floors');return}
 if(tool==='wall'){paintTile(i,'walls');return}
@@ -168,15 +753,55 @@ change(()=>{if(tool==='spawn')for(const fl of doc.floors)for(const [k,e] of Obje
 function relocate(a,b){const f=cur();if(!f.objects[a]||f.terrain[b]||f.objects[b]){status('Choose an empty walkable tile, or select another tool to cancel.',true);return}const [sx,sy]=pos(a,f),[x,y]=pos(b,f);change(()=>{for(const fl of doc.floors)for(const o of Object.values(fl.objects))if(o.to&&o.to[0]===f.id&&o.to[1]===sx&&o.to[2]===sy)o.to=[f.id,x,y];f.objects[b]=f.objects[a];delete f.objects[a];chosen=b;from=-1},'Object moved. Incoming stair links updated where needed.')}
 function make(tag,txt){const x=document.createElement(tag);if(txt!==undefined)x.textContent=txt;return x}
 function button(txt,fn){const x=make('button',txt);x.type='button';x.addEventListener('click',fn);return x}
-function render(){const f=cur(),live=mode!=='edit',run=activeRun();$('app').classList.toggle('play-mode',live);$('layout').classList.toggle('playing',live);$('editorToolbar').hidden=live;$('playSidebar').hidden=!live;$('toolbox').hidden=live;$('detail').hidden=live;$('editFloor').hidden=mode!=='play';$('backToEdit').hidden=mode!=='preview';$('restartRun').hidden=mode!=='play';$('tryGallery').hidden=mode!=='play';const hasSmall=doc.floors.some(f=>sizeOf(f)===11);$('expandDraft').hidden=live||!hasSmall;$('expandDraftPlay').hidden=mode!=='play'||!hasSmall;$('backToEdit').textContent=galleryPreview?'Back to Play':'Back to Edit';const hasStage=Array.from({length:14},(_,id)=>doc.floors.some(fl=>fl.id===id)).every(Boolean);$('loadStageOne').hidden=live||hasStage;$('loadStageOnePlay').hidden=mode!=='play'||hasStage;$('returnPlay').hidden=mode!=='edit';$('startFromDraft').hidden=mode!=='edit';
+function fitPlayBoard(f){
+  const count=sizeOf(f),stacked=innerWidth<=760,base=count*16;
+  const usableWidth=Math.max(1,innerWidth-(stacked?24:246));
+  const usable=stacked?usableWidth:Math.min(usableWidth,Math.max(160,innerHeight-58));
+  const scale=Math.min(4,Math.floor(usable/base));
+  const px=stacked||scale<2?Math.min(base*4,Math.floor(usable/count)*count):base*scale;
+  const app=$('app');app.style.setProperty('--play-board',px+'px');app.style.setProperty('--room-inset',Math.ceil(px/count+2)+'px');
+}
+function routeHint(run){
+ if(run.staff||run.restored)return '';
+ if(run.forgeKey&&!run.forged)return 'Return the Forge Key to the red-door vault on Floor 3.';
+ if(run.wardCore&&!run.warded)return 'Take the Ward Core back to the bench on Floor 7.';
+ if(run.floor===3&&!run.forged)return 'The Lantern Shrine trades gold for health or stats. The red vault holds gear you can come back for.';
+ if(run.floor===5&&!run.forged)return 'Find the Forge Key in the upper-right room.';
+ if(run.floor===6&&!run.forged)return 'The Iron Sentinel blocks the upper stair. Upgrade at the Floor 3 shrine or return to the forge.';
+ if(run.floor===7&&!run.warded)return 'The Ward Bench needs a core. Look for it on Floor 9.';
+ if(run.floor===9&&!run.warded)return 'Reach the Ward Core through the red door or around the upper hall.';
+ if(run.floor===10&&!run.warded)return 'The Ward Sentinel blocks the stair. Upgrade your gear or collect the supplies you left below.';
+ if(run.floor===12)return 'Prepare for the Stone-Eating Lizard. Return for unused potions or upgrades if needed.';
+ return '';
+}
+function render(){const f=cur(),live=mode!=='edit',run=activeRun();if(live)fitPlayBoard(f);$('app').classList.toggle('play-mode',live);$('layout').classList.toggle('playing',live);$('editorToolbar').hidden=live;$('playSidebar').hidden=!live;$('toolbox').hidden=live;$('detail').hidden=live;$('editFloor').hidden=mode!=='play';$('backToEdit').hidden=mode!=='preview';$('restartRun').hidden=mode!=='play';$('tryGallery').hidden=mode!=='play';const hasSmall=doc.floors.some(f=>sizeOf(f)===11);$('expandDraft').hidden=live||!hasSmall;$('expandDraftPlay').hidden=mode!=='play'||!hasSmall;$('backToEdit').textContent=galleryPreview?'Back to Play':'Back to Edit';const hasStage=Array.from({length:14},(_,id)=>doc.floors.some(fl=>fl.id===id)).every(Boolean);$('loadStageOne').hidden=live||hasStage;$('loadStageOnePlay').hidden=mode!=='play'||hasStage;$('returnPlay').hidden=mode!=='edit';$('startFromDraft').hidden=mode!=='edit';
 $('floors').replaceChildren(...doc.floors.map(fl=>{const x=make('option','Floor '+fl.id);x.value=fl.id;return x}));$('floors').value=f.id;
 $('floors').disabled=$('add').disabled=$('import').disabled=$('validate').disabled=live;$('undo').disabled=live||!undo.length;
 $('preview').textContent=mode==='preview'?'Back to Edit':'Preview draft';$('validate').textContent='Validate tower';$('dpad').hidden=!live;$('stats').hidden=true;
-if(live&&run){$('playFloorName').textContent='Floor '+run.floor+' · '+({0:'Guide lobby',1:'The Potion Gallery',2:'The Split Stair',13:'Stone-Eating Lizard'}[run.floor]??'Mota Tower');$('playHp').textContent=run.hp+' / '+run.maxHp;$('playAtk').textContent=run.atk;$('playDef').textContent=run.def;$('playBlueKeys').textContent=run.keys.blue;$('playRedKeys').textContent=run.keys.red;$('playGreenKeys').textContent=run.keys.green;$('playGoldKeys').textContent=run.keys.gold;$('playGold').textContent=run.gold??0;renderInventory(run);$('playDraftNote').textContent=mode==='play'?'Your run is separate from the saved draft. Edit Floor keeps this run paused; Start new run from draft is an explicit restart.':galleryPreview?'Floor 1 preview: Back to Play restores your previous run.':'Preview copy: your saved draft stays unchanged. Choose Back to Edit when finished.';if(mode==='preview')$('editFloor').hidden=true;updateCombatPreview()}
+if(live&&run){$('playFloorName').textContent='Floor '+run.floor+' · '+({0:'Tower entrance',1:'The Potion Gallery',2:'The Split Stair',13:'Stone-Eating Lizard'}[run.floor]??'Mota Tower');const objective=run.restored?'Stage 1 complete · Theo’s sword is restored.'
+  :run.staff?'Take the wizard’s staff back to Floor 0 using the shortcut.'
+  :run.floor===0&&!run.metWizard?'Meet the wizard guarding the stairs.'
+  :run.floor===0&&!run.gear.sword?'Pick up the broken sword, then head for the stairs.'
+  :run.floor===13?'Defeat the Stone-Eating Lizard to recover the wizard’s staff.'
+  :'Reach Floor 13. Save keys and come back for guarded supplies when fights get cheaper.';
+$('stageGoal').hidden=run.floor>13;
+$('stageGoal').textContent=routeHint(run)||objective;
+$('playHp').textContent=run.hp;$('playAtk').textContent=run.atk;$('playDef').textContent=run.def;$('playBlueKeys').textContent=run.keys.blue;$('playRedKeys').textContent=run.keys.red;$('playGreenKeys').textContent=run.keys.green;$('playGoldKeys').textContent=run.keys.gold;$('playGold').textContent=run.gold??0;$('openMonsterBook').hidden=!run.hasMonsterBook;$('monsterBookIcon').src=itemImage({type:'monsterBook',variant:0});renderInventory(run);$('playDraftNote').textContent=mode==='play'?'Your run is separate from the saved draft. Edit Floor keeps this run paused; Start new run from draft is an explicit restart.':galleryPreview?'Floor 1 preview: Back to Play restores your previous run.':'Preview copy: your saved draft stays unchanged. Choose Back to Edit when finished.';if(mode==='preview')$('editFloor').hidden=true;updateCombatPreview()}
 
 $('palette').replaceChildren(...Object.entries({...labels,...Object.fromEntries(Object.entries(T).map(([k,v])=>[k,v.join(' · ')]))}).map(([key,label])=>{const b=button(label,()=>{tool=key;from=-1;if(key==='wall')selectedVariant.walls=null;if(key==='floor')selectedVariant.floors=null;render();status(key==='select'?'Select or drag an object to move it.':label+' selected.')});b.setAttribute('aria-pressed',String(tool===key&&key!=='wall'&&key!=='floor'));return b}));renderAtlasPalette('walls');renderAtlasPalette('floors');renderItemPalettes();
-$('board').style.setProperty('--columns',sizeOf(f));let tiles=[];for(let i=0;i<f.terrain.length;i++){const o=f.objects[i],here=live&&run.p===i,k=here?'spawn':o?.type,[x,y]=pos(i,f),base=f.terrain[i]?'wall':'floor',field=base==='wall'?'wallVariants':'floorVariants',atlas=base==='wall'?atlases.walls:atlases.floors,variantIndex=f[field]?.[i],variant=variantIndex===undefined?null:atlas?.cells.find(c=>c.index===variantIndex);const objectLabel=k&&(here?T.spawn[0]:objectName(o)),objectTitle=objectLabel?objectLabel+(o?.type==='door'?' · matching '+(o.color??'blue')+' key required':o?.type==='chest'&&!o.opened?' · costs 1 gold chest key':o?.type==='cache'?' · costs 1 legacy key; optional reward':o?.type==='shortcut'&&!o.enabled?' · locked until the boss falls':''):'';const b=button('',()=>act(i));b.dataset.i=i;b.className='tile '+base+(!live&&chosen===i?' selected':'')+(k==='lizardBoss'?' boss-tile':'')+(combatFx?.at===i?' battle-lunge':'');b.style.backgroundImage='url("'+floorTileSource(f,base,variantIndex,variant)+'")';if(variant)b.dataset.atlasVariant=variant.index;b.setAttribute('aria-label',x+','+y+' '+base+(variant?' · atlas tile '+(atlas.cells.findIndex(c=>c.index===variant.index)+1):'')+(objectLabel?' · '+objectTitle:''));b.title=b.getAttribute('aria-label');if(o&&itemFamily[o.type]){b.dataset.itemFamily=itemFamily[o.type];b.dataset.itemVariant=itemVariantIndex(o)}if(k){const src=here?art.spawn:itemImage(o);const n=src?make('img'):make('span',T[k][1]);if(src){n.src=src;n.alt='';n.draggable=false}b.append(n)}if(combatFx?.at===i){const loss=make('span','−'+combatFx.loss+' HP');loss.className='damage-float';b.append(loss)}tiles.push(b)}
-$('board').replaceChildren(...tiles);renderDetail();if(combatFx){const fx=combatFx;setTimeout(()=>{if(combatFx===fx){combatFx=null;render()}},300)}
+$('board').style.setProperty('--columns',sizeOf(f));let tiles=[];for(let i=0;i<f.terrain.length;i++){const o=f.objects[i],k=live&&o?.type==='spawn'?null:o?.type,[x,y]=pos(i,f),base=f.terrain[i]?'wall':'floor',field=base==='wall'?'wallVariants':'floorVariants',atlas=base==='wall'?atlases.walls:atlases.floors,variantIndex=f[field]?.[i],variant=variantIndex===undefined?null:atlas?.cells.find(c=>c.index===variantIndex);const objectLabel=k&&(k==='guide'&&f.id===0?'Wizard':k==='demoComplete'&&f.id===13?'Seal to Floor 14':objectName(o)),objectTitle=objectLabel?objectLabel+(o?.type==='door'?' · matching '+(o.color??'blue')+' key required':o?.type==='chest'&&!o.opened?' · costs 1 gold chest key':o?.type==='cache'?' · costs 1 legacy key; optional reward':o?.type==='shortcut'&&!o.enabled?' · locked until the boss falls':''):'';const b=button('',()=>act(i));b.dataset.i=i;b.className='tile '+base+(!live&&chosen===i?' selected':'')+(k==='lizardBoss'?' boss-tile':'')+(combatFx?.at===i?' battle-lunge':'');if(connectedBrownWall(f,i,variantIndex))b.classList.add('connected-brown-wall');b.style.backgroundImage='url("'+floorTileSource(f,base,variantIndex,variant,i)+'")';if(variant)b.dataset.atlasVariant=variant.index;b.setAttribute('aria-label',x+','+y+' '+base+(variant?' · atlas tile '+(atlas.cells.findIndex(c=>c.index===variant.index)+1):'')+(objectLabel?' · '+objectTitle:''));b.title=b.getAttribute('aria-label');if(o&&itemFamily[o.type]){b.dataset.itemFamily=itemFamily[o.type];b.dataset.itemVariant=itemVariantIndex(o)}if(k){const src=k==='guide'&&f.id===0?wizardSprite(run):k==='demoComplete'&&f.id===13?sealArt[run?.restored?'open':'locked']:itemImage(o);const n=src?make('img'):make('span',T[k][1]);if(src){n.src=src;n.alt='';n.draggable=false;if(live)applyStageIdle(n,b,k,i,f.id)}b.append(n);if(live&&enemy[k]){const hp=enemy[k][0],badge=make('span',String(hp));badge.className='enemy-hp'+(damage(o,run)>=run.hp?' danger':'');badge.setAttribute('aria-hidden','true');b.classList.add('enemy-tile');b.setAttribute('aria-label',b.getAttribute('aria-label')+', '+hp+' HP');b.title=b.getAttribute('aria-label');b.append(badge)}}if(combatFx?.at===i){const loss=make('span','−'+combatFx.loss+' HP');loss.className='damage-float';b.append(loss)}tiles.push(b)}
+const board=$('board');
+if(!heroLayer){heroLayer=make('img');heroLayer.className='theo-layer';heroLayer.alt='Theo';heroLayer.draggable=false;board.append(heroLayer)}
+for(const old of boardTiles)old.remove();
+boardTiles=tiles;board.append(...tiles);drawTheo(live?run:null);
+if(live&&run.wizardSlide){
+ const {from,to}=run.wizardSlide;run.wizardSlide=null;
+ const sprite=boardTiles[to]?.querySelector('img'),origin=boardTiles[from],end=boardTiles[to];
+ if(sprite?.animate&&origin&&end&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  sprite.animate([{translate:(origin.offsetLeft-end.offsetLeft)+'px 0'},{translate:'0 0'}],{duration:230,easing:'ease-out'});
+ }
+}
+renderDetail();if(combatFx){const fx=combatFx;setTimeout(()=>{if(combatFx===fx){combatFx=null;render()}},300)}
 }
 function renderDetail(){const box=$('info');box.replaceChildren();$('detailTitle').textContent=preview?'Playtest controls':'Tile details';if(preview){box.append(make('p','Arrow keys, WASD, or the direction pad. Tap a nearby tile to step. Tap an enemy farther away to see the HP cost.'));return}
 if(chosen<0){box.append(make('p','Pick a tool, or select an object to see its settings.'));return}
@@ -188,29 +813,113 @@ const x=make('input'),y=make('input');for(const [i,v] of [[x,linked[1]],[y,linke
 for(const [caption,control] of [['Destination floor',select],['Column',x],['Row',y]]){const label=make('label',caption);label.className='control';label.append(control);box.append(label)}
 box.append(button('Save stair link',()=>{const d=doc.floors.find(v=>v.id===Number(select.value)),xx=Number(x.value),yy=Number(y.value);if(!within(d,xx,yy)||d.terrain[index(xx,yy,d)]||!['up','down'].includes(d.objects[index(xx,yy,d)]?.type))return status('Choose a destination tile with another staircase.',true);change(()=>o.to=[d.id,xx,yy],'Stair link saved.')}));
 }
-function validateTower(d){const issues=[];let normalized;try{normalized=normalize(d)}catch(e){return [e.message]}const floors=normalized.floors,byId=new Map(floors.map(f=>[f.id,f]));for(const id of Array.from({length:14},(_,n)=>n))if(!byId.has(id))issues.push('Stage 1 floor '+id+' is missing');for(const f of floors){for(const [k,o] of Object.entries(f.objects)){if(['up','down'].includes(o.type)){if(!o.to){issues.push('Floor '+f.id+' has an unlinked stair');continue}const dest=byId.get(o.to[0]),target=within(dest,o.to[1],o.to[2])?dest.objects[index(o.to[1],o.to[2],dest)]:null;if(!target||!['up','down'].includes(target.type)||!target.to||target.to[0]!==f.id||target.to[1]!==pos(+k,f)[0]||target.to[2]!==pos(+k,f)[1])issues.push('Stairs between Floor '+f.id+' and Floor '+o.to[0]+' are not reciprocal')}if(o.type==='shortcut'&&(!o.to||!within(byId.get(o.to[0]),o.to[1],o.to[2])||byId.get(o.to[0]).terrain[index(o.to[1],o.to[2],byId.get(o.to[0]))]))issues.push('Floor '+f.id+' shortcut has an invalid destination')} }if(!byId.get(0)?.objects||!Object.values(byId.get(0).objects).some(o=>o.type==='spawn'))issues.push('Floor 0 needs Theo start');return [...new Set(issues)]}
-const enemy={slime:[6,3,0],skeleton:[12,6,1],bat:[8,4,0],strongSkeleton:[12,5,4],stoneGolem:[14,8,3],lizardBoss:[48,18,4]};
+function catalogDoor(f,i){const [x,y]=pos(i,f),wall=(a,b)=>!within(f,a,b)||f.terrain[index(a,b,f)]===1;const h=[wall(x-1,y),wall(x+1,y)],v=[wall(x,y-1),wall(x,y+1)];return h.every(Boolean)&&v.every(x=>!x)||v.every(Boolean)&&h.every(x=>!x)}
+function validateTower(d){const issues=[];let normalized;try{normalized=normalize(d)}catch(e){return [e.message]}const floors=normalized.floors,byId=new Map(floors.map(f=>[f.id,f]));for(const id of Array.from({length:14},(_,n)=>n))if(!byId.has(id))issues.push('Stage 1 floor '+id+' is missing');for(const f of floors){for(const [k,o] of Object.entries(f.objects)){if(o.type==='door'&&!catalogDoor(f,+k))issues.push('Floor '+f.id+' has a door outside a wall opening');if(['up','down'].includes(o.type)){if(!o.to){issues.push('Floor '+f.id+' has an unlinked stair');continue}const dest=byId.get(o.to[0]),target=within(dest,o.to[1],o.to[2])?dest.objects[index(o.to[1],o.to[2],dest)]:null;if(!adjacentStairLanding(f,+k))issues.push('Floor '+f.id+' has a stair without an empty landing');if(!target||!['up','down'].includes(target.type)||!target.to||target.to[0]!==f.id||target.to[1]!==pos(+k,f)[0]||target.to[2]!==pos(+k,f)[1])issues.push('Stairs between Floor '+f.id+' and Floor '+o.to[0]+' are not reciprocal')}if(o.type==='shortcut'&&(!o.to||!within(byId.get(o.to[0]),o.to[1],o.to[2])||byId.get(o.to[0]).terrain[index(o.to[1],o.to[2],byId.get(o.to[0]))]))issues.push('Floor '+f.id+' shortcut has an invalid destination')} }if(!byId.get(0)?.objects||!Object.values(byId.get(0).objects).some(o=>o.type==='spawn'))issues.push('Floor 0 needs Theo start');return [...new Set(issues)]}
+const sentinelSprites={};
+function absoluteSentinelArt(type){
+ return sentinelSprites[type]??=tileArt('<path fill="#271e30" d="M4 2h8v2h2v4h1v4h-2v3H3v-3H1V8h1V4h2z"/><path fill="'+(type==='ironSentinel'?'#8d7890':'#4a9299')+'" d="M5 3h6v2h2v4h1v2h-2v3H4v-3H2V9h1V5h2z"/><path fill="#e9d59e" d="M5 6h2v1H5zM9 6h2v1H9z"/><path fill="#3c3350" d="M6 10h4v3H6z"/>');
+}
+const coinReward={slime:3,bat:4,goblin:4,skeleton:6,strongSkeleton:7,stoneGolem:8,ironSentinel:13,wardSentinel:18,lizardBoss:22};
+
+const shrineGoods=[['hp','Health +20 HP',20],['atk','Attack +1',1],['def','Defense +1',1]];
+function openShrine(run,f){
+ const dialog=$('coinShrine');
+ if(dialog.open)return;
+ const purchases=run.shrineBuys??={};
+ function draw(){
+  const n=purchases[f.id]??0,price=(f.id<8?9:16)+n*(f.id<8?9:12);
+  $('shrineName').textContent=f.id<8?'Lantern Shrine':'Watchfire Shrine';
+  $('shrineBalance').textContent=run.gold+' gold • '+(n<3?'Next offering: '+price+' gold':'All three offerings used.');
+  $('shrineGoods').replaceChildren(...shrineGoods.map(([field,label,amount])=>{
+   const buy=button(label+' · '+price+' gold',()=>{
+    if(activeRun()!==run||!dialog.open||n!==(purchases[f.id]??0)||n>=3||run.gold<price)return;
+    run.gold-=price;run[field]+=amount;purchases[f.id]=n+1;render();draw();status(label+' purchased.');
+   });buy.disabled=n>=3||run.gold<price;buy.dataset.upgrade=field;return buy;
+  }));
+ }
+ resetWalkInput();draw();dialog.showModal();
+}
+
+const enemy={ironSentinel:[22,10,6],wardSentinel:[32,15,8],slime:[6,3,0],skeleton:[12,6,1],bat:[8,4,0],goblin:[8,4,0],strongSkeleton:[12,5,4],stoneGolem:[14,8,3],lizardBoss:[74,24,8]};
 function damage(o,run=activeRun()){if(!o||!enemy[o.type])return null;const [hp,atk,def]=enemy[o.type],hit=run.atk-def;return hit<=0?Infinity:(Math.ceil(hp/hit)-1)*Math.max(0,atk-run.def)}
+
+function openMonsterBook(){
+ const run=activeRun(),f=cur(),dialog=$('monsterBook');
+ if(!run?.hasMonsterBook||storyActive()||dialog.open)return;
+ const types=new Set(Object.values(f.objects).map(o=>o.type).filter(t=>enemy[t]));
+ $('bookFloor').textContent='Floor '+f.id+(types.size?' • Estimated HP loss uses Theo’s current stats.':' • No enemies remain on this floor.');
+ $('bookEntries').replaceChildren(...Array.from(types,type=>{
+  const [hp,atk,def]=enemy[type],loss=damage({type},run);
+  const li=make('li'),sprite=make('img'),info=make('div'),stats=make('span');
+  li.className='book-entry';sprite.src=itemImage({type});sprite.alt='';
+  stats.className='book-stats';stats.textContent='HP '+hp+' · Attack '+atk+' · Defense '+def+' · Gold '+(coinReward[type]??0);
+  info.append(make('strong',T[type][0]),stats);
+  const result=make('span',!Number.isFinite(loss)?'Attack too low':loss>=run.hp?'Lethal · '+loss+' HP':'Lose '+loss+' HP');
+  result.className='book-loss'+(loss>=run.hp?' danger':'');li.append(sprite,info,result);
+  return li;
+ }));
+ resetWalkInput();dialog.showModal();
+}
+
 function updateCombatPreview(i=null){const box=$('combatPreview'),run=activeRun();if(!box||!run)return;const f=cur(),o=i===null?null:f?.objects[i];if(!o||!enemy[o.type]){box.textContent=run.pendingFight?'Attack confirmed by stepping toward the enemy again.':'Combat preview: point to an enemy to see the estimated HP cost before attacking.';return}const [hp,atk,def]=enemy[o.type],hit=run.atk-def,cost=damage(o,run),attacks=Number.isFinite(hit)&&hit>0?Math.ceil(hp/hit):null;box.textContent=Number.isFinite(cost)?T[o.type][0]+': '+hp+' HP · '+attacks+' hits · estimated loss '+cost+' HP. '+(cost>=run.hp?'Lethal at current HP.':'Step toward it once to review, then again to confirm.'):(o.type==='strongSkeleton'?'Your Attack 4 cannot pierce this armored skeleton’s Defense 4. Return after the Ruby Whetstone on Floor 2 and upgrades near Floor 4.':'Your attack cannot penetrate this enemy’s defense. Find an upgrade first.');}
-function makeRun(map,startFloor=0){const f=map.floors.find(x=>x.id===startFloor)??map.floors[0],e=Object.entries(f.objects).find(([,o])=>o.type==='spawn')??Object.entries(f.objects).find(([,o])=>o.type==='down'),p=e?Number(e[0]):f.terrain.indexOf(0);if(p<0)return null;return {map,floor:f.id,p,hp:20,maxHp:240,atk:4,def:1,keys:{blue:0,red:0,green:0,gold:0},gold:0,items:[],gear:{sword:null,shield:null},moves:0,pendingFight:null,fragment:false,restored:false}}
-function startNewRunFromDraft(ask=true){if(ask&&playSession&&(playSession.moves>0||playSession.floor!==0)&&!confirm('Start a new run from the saved draft? Your current run will be replaced.'))return;const next=makeRun(clone(doc),0);if(!next)return status('Floor 0 needs a walkable start tile before Play can begin.',true);playSession=next;preview=null;mode='play';render();status('New run started from the current saved draft. Find the guide’s blue key and broken sword.')}
-function startPreview(){const f=doc.floors.find(fl=>fl.id===floorId);if(!f)return status('Choose a floor to preview.',true);const e=Object.entries(f.objects).find(([,o])=>o.type==='spawn')??Object.entries(f.objects).find(([,o])=>o.type==='down'),p=e?Number(e[0]):f.terrain.indexOf(0);if(p<0)return status('Paint at least one floor tile before previewing.',true);preview={map:clone(doc),floor:f.id,p,hp:20,maxHp:240,atk:4,def:1,keys:{blue:0,red:0,green:0,gold:0},gold:0,items:[],gear:{sword:null,shield:null},moves:0,pendingFight:null,fragment:false,restored:false};mode='preview';render();status('Preview copy started. Your saved draft stays unchanged.')}
+function makeRun(map,startFloor=0){const f=map.floors.find(x=>x.id===startFloor)??map.floors[0],p=startingPosition(f);if(p<0)return null;return {map,floor:f.id,p,hp:56,atk:4,def:1,keys:{blue:0,red:0,green:0,gold:0},gold:0,items:[],gear:{sword:null,shield:null},moves:0,pendingFight:null,fragment:false,restored:false}}
+function startNewRunFromDraft(ask=true){if(ask&&playSession&&(playSession.moves>0||playSession.floor!==0)&&!confirm('Start a new run from the saved draft? Your current run will be replaced.'))return;const next=makeRun(clone(doc),0);if(!next)return status('Floor 0 needs a walkable start tile before Play can begin.',true);playSession=next;preview=null;mode='play';render();status('The wizard is waiting by the stairs.')}
+function startPreview(){const f=doc.floors.find(fl=>fl.id===floorId);if(!f)return status('Choose a floor to preview.',true);const p=startingPosition(f);if(p<0)return status('Paint at least one floor tile before previewing.',true);preview={map:clone(doc),floor:f.id,p,hp:56,atk:4,def:1,keys:{blue:0,red:0,green:0,gold:0},gold:0,items:[],gear:{sword:null,shield:null},moves:0,pendingFight:null,fragment:false,restored:false};mode='preview';render();status('Preview copy started. Your saved draft stays unchanged.')}
 function editCurrentFloor(){const run=activeRun();if(!run)return;floorId=run.floor;chosen=from=-1;preview=null;mode='edit';render();status('Editing the saved draft for Floor '+floorId+'. Play actions never change this draft.')}
 function resumePlay(){preview=null;mode='play';render();status('Resumed the paused run. Draft edits remain separate; start a new run from the draft to include them.')}
 function returnToEdit(){preview=null;mode='edit';render();status('Back to the saved draft. Preview actions were discarded.')}
 function showCombatPreview(i){const o=cur()?.objects[i];if(o)inspectFight(o,i)}
 function inspectFight(o,i=null){const run=activeRun(),d=damage(o,run);updateCombatPreview(i);if(d!==null)status(T[o.type][0]+(Number.isFinite(d)?' · Estimated cost '+d+' HP.':' · Your attack is too low.'))}
-function step(dx,dy){const run=activeRun(),f=cur();if(!run||!f)return;const [p,q]=pos(run.p,f),x=p+dx,y=q+dy;if(!within(f,x,y))return;const i=index(x,y,f);if(f.terrain[i]){run.pendingFight=null;return status('A wall blocks the way.')}const o=f.objects[i];let msg='Floor '+f.id;
-if(o){const kind=o.type,d=damage(o,run);if(d!==null){if(!Number.isFinite(d)||d>=run.hp){run.pendingFight=null;updateCombatPreview(i);return status('That fight would cost all remaining HP. Find a potion or defense first.',true)}if(!run.pendingFight||run.pendingFight.target!==i||run.pendingFight.from!==run.p){run.pendingFight={target:i,from:run.p};updateCombatPreview(i);return status('Estimated cost '+d+' HP. Step toward the enemy again to confirm the fight.')}run.hp-=d;combatFx={at:i,loss:d};delete f.objects[i];msg=T[kind][0]+' defeated · '+d+' HP lost.';if(kind==='lizardBoss'){const frag=i,shortcut=Object.values(f.objects).find(x=>x.type==='shortcut');f.objects[frag]={type:'fragment',variant:0};if(shortcut)shortcut.enabled=true;msg+=' It dropped the missing sword fragment; the shortcut to the guide is open.'}}
-else if(kind==='up'||kind==='down'){const [id,xx,yy]=o.to??[],dest=run.map.floors.find(fl=>fl.id===id),j=index(xx,yy,dest),target=dest?.objects[j];if(!within(dest,xx,yy)||dest.terrain[j]!==0||(target&&!['up','down','spawn'].includes(target.type)))return status('This stair needs a valid link in the editor.',true);run.floor=id;run.p=j;run.moves++;run.pendingFight=null;render();status('Arrived on Floor '+id+'.');return}
-else if(kind==='guide'){run.pendingFight=null;if(run.fragment&&!run.restored){run.restored=true;run.atk+=2;run.gear.sword={type:'restoredSword',variant:1};msg='The guide sets the fragment into your broken sword. The blade is restored and your Attack rises by 2; a new magic awakening stirs.'}else return status(o.text??(run.fragment?'Guide: “The sword is whole again. The tower’s deeper magic is waking.”':'Guide: “Keep the broken sword. Blue, red, and green keys fit only their own doors; gold keys are for chests. The Potion Gallery on Floor 1 can wait until you are stronger.”'))}
-else if(kind==='door'){const color=o.color??'blue';if(!run.keys[color]){run.pendingFight=null;return status('This '+color+' door needs a '+color+' key. No key was spent.',true)}run.keys[color]--;delete f.objects[i];msg=(color[0].toUpperCase()+color.slice(1))+' door opened and stays open for this run.'}
+function step(dx,dy,repeated=false){const run=activeRun(),f=cur();if(!run||!f||storyActive()||$('monsterBook').open||$('coinShrine').open)return;const [p,q]=pos(run.p,f),x=p+dx,y=q+dy;if(!within(f,x,y))return;const i=index(x,y,f);if(f.terrain[i]){run.pendingFight=null;return status('A wall blocks the way.')}const o=f.objects[i];let msg='Floor '+f.id;
+if(o){const kind=o.type,d=damage(o,run);if(d!==null){if(!Number.isFinite(d)||d>=run.hp){run.pendingFight=null;updateCombatPreview(i);return status('That fight would cost all remaining HP. Find a potion or defense first.',true)}if(repeated&&run.pendingFight?.target===i&&run.pendingFight.from===run.p)return;
+if(!run.pendingFight||run.pendingFight.target!==i||run.pendingFight.from!==run.p){run.pendingFight={target:i,from:run.p};updateCombatPreview(i);return status('Estimated cost '+d+' HP. Step toward the enemy again to confirm the fight.')}run.hp-=d;run.gold+=(coinReward[kind]??0);combatFx={at:i,loss:d,kind,floor:f.id};delete f.objects[i];msg=T[kind][0]+' defeated · '+d+' HP lost. +'+(coinReward[kind]??0)+' gold.';if(kind==='lizardBoss'){
+ const shortcut=Object.values(f.objects).find(x=>x.type==='shortcut');if(shortcut)shortcut.enabled=true;
+ if(f.id===13){run.staff=true;run.items.push({type:'wizardStaff'});msg+=' Theo recovered the wizard’s staff. The return shortcut is open.'}
+ else{run.fragment=true;run.items.push({type:'fragment',variant:0});msg+=' Theo recovered a sword fragment.'}
+}}
+else if(kind==='up'||kind==='down'){
+  if(kind==='up'&&o.requires==='forge'&&!run.forged)return status('Forge seal: recover the Iron Edge from the Floor 3 vault. Its key is on Floor 5.',true);
+  if(kind==='up'&&o.requires==='ward'&&!run.warded)return status('Ward seal: use the Floor 9 core at the Floor 7 bench.',true);
+  if(f.id===0&&kind==='up'&&!run.metWizard){
+    const guide=Object.values(f.objects).find(x=>x.type==='guide'&&!x.text);
+    if(guide?.stageOpening)return status('Speak to the wizard before going upstairs.');
+    if(guide)return meetWizard(run);
+  }
+  const [id,xx,yy]=o.to??[],dest=run.map.floors.find(fl=>fl.id===id),j=index(xx,yy,dest),target=dest?.objects[j];if(!within(dest,xx,yy)||dest.terrain[j]!==0||(target&&!['up','down','spawn'].includes(target.type)))return status('This stair needs a valid link in the editor.',true);const landing=target&&['up','down'].includes(target.type)?adjacentStairLanding(dest,j):!target?{p:j,facing:run.facing}:adjacentStairLanding(dest,j);
+  if(!landing)return status('The stairs on Floor '+id+' need an empty floor tile beside them.',true);
+  run.floor=id;run.p=landing.p;run.facing=landing.facing??'south';run.walking=null;run.moves++;run.pendingFight=null;render();status('Arrived on Floor '+id+'.');return}
+else if(kind==='guide'){
+ run.pendingFight=null;
+ if(f.id===0){
+   if(run.staff&&!run.restored)return returnWizardStaff(run);
+   if(o.text)return showStory([['Wizard',o.text,wizardSprite(run)]]);
+   if(!run.metWizard)return meetWizard(run);
+   return showStory([['Wizard',run.restored?'The seal is open. Keep your sword close.':run.gear.sword?'The lizard is on Floor 13. Bring me my staff and I’ll mend that blade.':'Your sword is on the center path. Don’t go upstairs without it.',wizardSprite(run)]]);
+ }
+ if(run.fragment&&!run.restored&&!o.text){run.restored=true;run.atk+=2;run.gear.sword={type:'restoredSword',variant:1};render();return status('Your sword is restored. Attack +2.')}
+ return showStory([[f.id===2?'Scout':'Guide',o.text??'Save a key for the next door. You can always come back for the rest.',art.guide]]);
+}
+else if(kind==='door'){const color=o.color??'blue';const forgePass=o.forgeRelease&&run.forgeKey;if(!run.keys[color]&&!forgePass){run.pendingFight=null;return status('This '+color+' door needs a '+color+' key.'+(o.forgeRelease?' The Forge Key also works here.':' No key was spent.'),true)}if(!forgePass)run.keys[color]--;delete f.objects[i];msg=(color[0].toUpperCase()+color.slice(1))+' door opened and stays open for this run.'}
 else if(kind==='cache'){if(!run.keys.blue){run.pendingFight=null;return status('This legacy cache needs a blue key. No key was spent.',true)}run.keys.blue--;run.gold+=25;delete f.objects[i];run.items.push('Cache · 25 gold');msg='Optional cache opened · 25 gold.'}
 else if(kind==='chest'){if(o.opened){run.pendingFight=null;return status('This gold chest is already open. Its reward was collected once.')}if(!run.keys.gold){run.pendingFight=null;return status('A gold chest key opens this chest. No key was spent.',true)}run.keys.gold--;o.opened=true;o.variant=2;const reward=o.reward??'shield';if(reward==='shield'||reward==='armorPlate')run.def++;else if(reward==='whetstone')run.atk++;run.gold+=25;if(reward==='shield')run.gear.shield={type:'shield',variant:0};else run.items.push({type:reward,variant:0});msg='Gold key spent · chest opened once. '+T[reward][0]+' gained · '+(reward==='whetstone'?'permanent Attack +1':'permanent Defense +1')+' · 25 gold.'}
-else if(kind==='shortcut'){if(!o.enabled){run.pendingFight=null;return status('The return shortcut unlocks when the Stone-Eating Lizard falls.',true)}const [id,xx,yy]=o.to,dest=run.map.floors.find(fl=>fl.id===id),j=index(xx,yy,dest);if(!within(dest,xx,yy)||dest.terrain[j])return status('The shortcut destination is invalid.',true);run.floor=id;run.p=j;run.moves++;render();return status('Returned to the guide by the unlocked shortcut.')}
-else if(kind==='demoComplete'){return status('Stage 1 complete: the Stone-Eating Lizard is defeated, the fragment is with Theo, and the way back to the guide is open.')}
-else if(kind!=='spawn'){const itemVariant=o.variant??itemDefaults[kind]??0;if(kind==='key'){const color=({0:'blue',1:'red',2:'green',3:'gold'})[itemVariant]??'blue';run.keys[color]++;msg='Picked up: '+itemName(kind,itemVariant)+'. '+run.keys[color]+' '+color+' key'+(run.keys[color]===1?'':'s')+'.'}if(kind==='potion'){if(itemVariant===0||itemVariant===2){const heal=itemVariant===0?8:16,before=run.hp;run.hp=Math.min(run.maxHp,run.hp+heal);msg=(itemVariant===0?'Red':'Blue')+' potion consumed · '+(run.hp-before)+' HP restored'+(run.hp===run.maxHp?' · at maximum health':'')+'.'}else{run.items.push({type:kind,variant:itemVariant});msg='Picked up: '+itemName(kind,itemVariant)+' (effect reserved).'}}if(kind==='whetstone'){run.atk++;msg='Ruby Whetstone · permanent Attack +1. The sword remains broken.'}if(kind==='armorPlate'){run.def++;msg='Steel Reinforcement Plate · permanent Defense +1.'}if(kind==='fragment'){run.fragment=true;msg='The sword fragment is safe with Theo. Return to the guide.'}if(kind==='sword'||kind==='brokenSword')run.gear.sword={type:kind,variant:itemVariant};if(kind==='shield'){run.def++;run.gear.shield={type:kind,variant:itemVariant}}if(['book','fragment'].includes(kind))run.items.push({type:kind,variant:itemVariant});delete f.objects[i];if(!msg)msg='Picked up: '+itemName(kind,itemVariant)+'.'}}
-run.p=i;run.moves++;run.pendingFight=null;render();status(msg)}
+else if(kind==='shortcut'){if(!o.enabled){run.pendingFight=null;return status('The return shortcut unlocks when the Stone-Eating Lizard falls.',true)}const [id,xx,yy]=o.to,dest=run.map.floors.find(fl=>fl.id===id),j=index(xx,yy,dest);if(!within(dest,xx,yy)||dest.terrain[j])return status('The shortcut destination is invalid.',true);run.floor=id;run.p=j;run.moves++;render();return status('Returned to Floor 0. Speak to the wizard to hand back his staff.')}
+else if(kind==='demoComplete'){return status(run.restored?'The wizard opened the seal. Stage 1 ends here.':'The seal is locked. Take the staff back to the wizard on Floor 0.')}
+else if(kind==='coinShrine'){run.pendingFight=null;return openShrine(run,f)}
+else if(kind==='forgeKey'||kind==='wardCore'){
+ const field=kind==='forgeKey'?'forgeKey':'wardCore';
+ run[field]=true;run.items.push({type:kind});delete f.objects[i];
+ msg=kind==='forgeKey'?'Forge Key found. Return to the red-door vault on Floor 3.':'Ward Core found. Take it to the Ward Bench on Floor 7.';
+}
+else if(kind==='forgeChest'||kind==='wardBench'){
+ const forge=kind==='forgeChest',part=forge?'forgeKey':'wardCore';
+ if(!run[part])return status(forge?'This chest needs the Forge Key from Floor 5.':'This bench needs the Ward Core from Floor 9.',true);
+ run[part]=false;run.items=run.items.filter(it=>it?.type!==part);delete f.objects[i];
+ if(forge){run.forged=true;run.atk+=2;run.gear.sword={type:'sword',variant:1};msg='Iron Edge equipped. Attack +2. The Iron Sentinel will be easier to fight.'}
+ else {run.warded=true;run.def+=2;run.gear.shield??={type:'shield',variant:0};msg='Ward fitted. Defense +2. Each enemy counterattack now costs less HP.'}
+}
+else if(kind==='monsterBook'){run.hasMonsterBook=true;delete f.objects[i];msg='Monster Book collected. Open it below your keys and gold.'}
+else if(kind!=='spawn'){const itemVariant=o.variant??itemDefaults[kind]??0;if(kind==='key'){const color=({0:'blue',1:'red',2:'green',3:'gold'})[itemVariant]??'blue';run.keys[color]++;msg='Picked up: '+itemName(kind,itemVariant)+'. '+run.keys[color]+' '+color+' key'+(run.keys[color]===1?'':'s')+'.'}if(kind==='potion'){if(itemVariant===0||itemVariant===2){const heal=itemVariant===0?5:10,before=run.hp;run.hp+=heal;msg=(itemVariant===0?'Red':'Blue')+' potion consumed · '+(run.hp-before)+' HP restored'+'.'}else{run.items.push({type:kind,variant:itemVariant});msg='Picked up: '+itemName(kind,itemVariant)+' (effect reserved).'}}if(kind==='whetstone'){run.atk++;msg='Ruby Whetstone · permanent Attack +1. The sword remains broken.'}if(kind==='armorPlate'){run.def++;msg='Steel Reinforcement Plate · permanent Defense +1.'}if(kind==='fragment'){run.fragment=true;msg='The sword fragment is safe with Theo. Return to the guide.'}if(kind==='sword'||kind==='brokenSword')run.gear.sword={type:kind,variant:itemVariant};if(kind==='shield'){run.def++;run.gear.shield={type:kind,variant:itemVariant}}if(['book','fragment'].includes(kind))run.items.push({type:kind,variant:itemVariant});delete f.objects[i];if(!msg)msg='Picked up: '+itemName(kind,itemVariant)+'.'}}
+run.p=i;run.moves++;run.pendingFight=null;faceStep(run,dx,dy);if(o)render();else{drawTheo(run);updateCombatPreview()}status(msg)}
 function loadStageOne(){if(!confirm('Load the Stage 1 starter (Floors 0–13) into the saved draft? This replaces the current draft after confirmation. Export it first if you want a portable backup.'))return;const before=JSON.stringify(doc);undo.push(before);if(undo.length>60)undo.shift();doc=clone(seed);floorId=0;chosen=from=-1;preview=null;const ok=save();mode='edit';render();status('Stage 1 starter loaded as an editable draft.'+(ok?'':' Autosave unavailable; export a backup.'),!ok)}
 let galleryPreview=false;
 $('tryGallery').onclick=()=>{preview=makeRun(clone(seed),1);preview.keys.blue=1;preview.gear.sword={type:'brokenSword',variant:0};galleryPreview=true;mode='preview';render();status('Floor 1 preview: your current run and saved draft are unchanged.')};
@@ -243,22 +952,79 @@ $('expandDraft').onclick=expandSavedFloors;$('expandDraftPlay').onclick=expandSa
 $('loadStageOne').onclick=loadStageOne;$('loadStageOnePlay').onclick=loadStageOne;
 $('editFloor').onclick=editCurrentFloor;$('backToEdit').onclick=()=>{if(!galleryPreview)return returnToEdit();galleryPreview=false;resumePlay()};$('returnPlay').onclick=resumePlay;$('startFromDraft').onclick=()=>startNewRunFromDraft(true);$('restartRun').onclick=()=>startNewRunFromDraft(true);
 $('floors').onchange=()=>{floorId=Number($('floors').value);chosen=from=-1;render()};
-$('add').onclick=()=>{const id=Math.max(...doc.floors.map(f=>f.id))+1;if(id>999||doc.floors.length>=100)return status('This prototype supports up to 100 floor maps.',true);change(()=>{const f={id,size:13,terrain:Array(169).fill(1),objects:{}};for(let y=2;y<=12;y++)f.terrain[index(7,y,f)]=0;doc.floors.push(f);floorId=id;chosen=from=-1},'New floor added with a one-tile path.')};
+$('add').onclick=()=>{const id=Math.max(...doc.floors.map(f=>f.id))+1;if(id>999||doc.floors.length>=100)return status('This editor supports up to 100 floor maps.',true);change(()=>{const f={id,size:13,terrain:Array(169).fill(1),objects:{}};for(let y=2;y<=12;y++)f.terrain[index(7,y,f)]=0;doc.floors.push(f);floorId=id;chosen=from=-1},'New floor added with a one-tile path.')};
 $('undo').onclick=()=>{if(!undo.length)return;doc=JSON.parse(undo.pop());if(!doc.floors.some(f=>f.id===floorId))floorId=doc.floors[0].id;chosen=from=-1;const ok=save();render();status(ok?'Last edit undone.':'Undone. Export to save your changes.')};
 $('validate').onclick=()=>{const issues=validateTower(doc);status(issues.length?'Validation found: '+issues.join(' · '):'Validation passed: Floors 0–13 stair links and tile data. Map data unchanged.',issues.length>0)};
 $('preview').onclick=()=>{if(mode==='preview')returnToEdit();else startPreview()};
 $('export').onclick=()=>{const url=URL.createObjectURL(new Blob([JSON.stringify(doc,null,2)+'\n'],{type:'application/json'})),a=make('a');a.href=url;a.download='mota-tower.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);status('Exported the editor draft.')};
 $('import').onclick=()=>{$('file').click()};$('file').onchange=async()=>{const file=$('file').files[0];$('file').value='';if(!file)return;try{if(file.size>1000000)throw Error('File is too large.');const next=normalize(JSON.parse(await file.text()));change(()=>{doc=next;floorId=doc.floors[0].id;chosen=from=-1},'Tower loaded. Undo restores your previous draft.')}catch(e){status('Could not import: '+e.message,true)}};
 $('loadWalls').onclick=()=>$('wallsFile').click();$('wallsFile').onchange=async()=>{const file=$('wallsFile').files[0];$('wallsFile').value='';if(file)try{await loadAtlas('walls',file,file.name,true)}catch(e){$('wallsStatus').textContent='Could not load: '+e.message;status('Could not load wall atlas: '+e.message,true)}};$('loadFloors').onclick=()=>$('floorsFile').click();$('floorsFile').onchange=async()=>{const file=$('floorsFile').files[0];$('floorsFile').value='';if(file)try{await loadAtlas('floors',file,file.name,true)}catch(e){$('floorsStatus').textContent='Could not load: '+e.message;status('Could not load floor atlas: '+e.message,true)}};
-for(const [label,dx,dy] of [['↑',0,-1],['←',-1,0],['↓',0,1],['→',1,0]])$('dpad').append(button(label,()=>step(dx,dy)));
+for(const [label,dx,dy] of [['↑',0,-1],['←',-1,0],['↓',0,1],['→',1,0]])$('dpad').append(button(label,()=>requestWalk([dx,dy])));
 const keys={ArrowUp:[0,-1],w:[0,-1],ArrowDown:[0,1],s:[0,1],ArrowLeft:[-1,0],a:[-1,0],ArrowRight:[1,0],d:[1,0]};
-document.addEventListener('keydown',e=>{if(mode!=='edit'&&keys[e.key]){e.preventDefault();step(...keys[e.key])}else if(mode==='preview'&&e.key==='Escape')$('backToEdit').click()});
+$('dialogueNext').onclick=nextStory;$('openMonsterBook').onclick=openMonsterBook;
+
+$('towerDialogue').addEventListener('keydown',e=>{
+ if(e.key==='Escape'){e.preventDefault();closeStory()}
+ else if(e.key==='Tab'){e.preventDefault();$('dialogueNext').focus()}
+ else if(e.key==='Enter'||e.key===' '){e.preventDefault();if(!e.repeat)nextStory()}
+});
+const heldWalk=new Map();
+let walkTimer=0,walkAt=0,walkRun=null,queuedWalk=null;
+function resetWalkInput(){
+ heldWalk.clear();queuedWalk=null;walkRun=null;walkAt=0;
+ clearTimeout(walkTimer);walkTimer=0;
+}
+function scheduleWalk(wait){
+ if(walkTimer)return;
+ walkTimer=setTimeout(()=>{
+   walkTimer=0;
+   if(walkRun!==activeRun()||storyActive())return resetWalkInput();
+   const next=queuedWalk;queuedWalk=null;
+   const held=Array.from(heldWalk.values()).at(-1);
+   if(next||held)requestWalk(next??held,!next);
+ },Math.max(1,Math.ceil(wait)));
+}
+function requestWalk(dir,repeated=false){
+ const run=activeRun();if(!run||storyActive())return;
+ if(walkRun!==run){walkRun=run;walkAt=0;queuedWalk=null}
+ const now=performance.now();
+ if(now+0.5<walkAt){if(!repeated)queuedWalk=dir;scheduleWalk(walkAt-now);return}
+ const moves=run.moves,floor=run.floor;
+ step(...dir,repeated);
+ if(walkRun!==run||run.floor!==floor){resetWalkInput();return}
+ if(run.moves!==moves)walkAt=now+STEP_MS;
+ else walkAt=0;
+ if(heldWalk.size||queuedWalk)scheduleWalk(run.moves===moves?STEP_MS:walkAt-performance.now());
+}
+function talkAtReach(){
+ const run=activeRun(),f=cur();if(!run||!f||storyActive())return false;
+ const [x,y]=pos(run.p,f),dirs={north:[0,-1],south:[0,1],west:[-1,0],east:[1,0]};
+ const first=dirs[run.facing??'south'];
+ const d=[first,...Object.values(dirs).filter(v=>v!==first)].find(([dx,dy])=>within(f,x+dx,y+dy)&&f.objects[index(x+dx,y+dy,f)]?.type==='guide');
+ if(!d)return false;
+ step(...d);return true;
+}
+function walkKey(e){return e.key.length===1?e.key.toLowerCase():e.key}
+document.addEventListener('keydown',e=>{
+ if(e.defaultPrevented||storyActive()||$('monsterBook').open||$('coinShrine').open)return;
+ if(mode!=='edit'&&e.key===' '&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.target?.closest?.('button:not(.tile),a,input,textarea,select,[contenteditable]')){
+   e.preventDefault();if(!e.repeat)talkAtReach();return;
+ }
+ const key=walkKey(e),dir=Object.hasOwn(keys,key)?keys[key]:null;
+ if(mode!=='edit'&&dir&&!e.ctrlKey&&!e.metaKey&&!e.altKey){
+   e.preventDefault();if(e.repeat||heldWalk.has(key))return;
+   heldWalk.set(key,dir);requestWalk(dir);
+ }else if(mode==='preview'&&e.key==='Escape')$('backToEdit').click();
+});
+document.addEventListener('keyup',e=>heldWalk.delete(walkKey(e)));
+window.addEventListener('blur',resetWalkInput);
+window.addEventListener('resize',()=>{if(activeRun())fitPlayBoard(cur());drawTheo(activeRun())});
 $('board').addEventListener('pointerdown',e=>{const tile=e.target.closest('[data-i]');if(mode==='edit'&&tile&&tool==='wall'){wallPaint={pointerId:e.pointerId,visited:new Set()};const i=Number(tile.dataset.i);wallPaint.visited.add(i);paintTile(i,'walls')}else if(mode==='edit'&&tile&&tool==='floor'){floorPaint={pointerId:e.pointerId,visited:new Set()};const i=Number(tile.dataset.i);floorPaint.visited.add(i);paintTile(i,'floors')}else if(mode==='edit'&&tool==='select'&&tile&&cur().objects[tile.dataset.i])drag=[Number(tile.dataset.i),e.pointerId]});
 $('board').addEventListener('pointerover',e=>{const tile=e.target.closest('[data-i]');if(mode!=='edit'&&tile)updateCombatPreview(Number(tile.dataset.i));if(mode==='edit'&&tile&&wallPaint?.pointerId===e.pointerId){const i=Number(tile.dataset.i);if(!wallPaint.visited.has(i)){wallPaint.visited.add(i);paintTile(i,'walls')}}if(mode==='edit'&&tile&&floorPaint?.pointerId===e.pointerId){const i=Number(tile.dataset.i);if(!floorPaint.visited.has(i)){floorPaint.visited.add(i);paintTile(i,'floors')}}});
 window.addEventListener('pointerup',e=>{if(wallPaint?.pointerId===e.pointerId)wallPaint=null;if(floorPaint?.pointerId===e.pointerId)floorPaint=null;if(!drag||drag[1]!==e.pointerId)return;const [i]=drag;drag=null;const tile=document.elementFromPoint(e.clientX,e.clientY)?.closest('#board [data-i]');if(tile&&Number(tile.dataset.i)!==i){const j=Number(tile.dataset.i);relocate(i,j);const stop=event=>{if(event.target.closest?.('#board')){event.stopImmediatePropagation();event.preventDefault()}};document.addEventListener('click',stop,true);setTimeout(()=>document.removeEventListener('click',stop,true),0)}});window.addEventListener('pointercancel',()=>{drag=null;wallPaint=null;floorPaint=null});
 startNewRunFromDraft(false);if(bootMessage)status(bootMessage);
 if(globalThis.MOTA_PRIVATE_WALL_PNG){const bytes=Uint8Array.from(atob(globalThis.MOTA_PRIVATE_WALL_PNG),c=>c.charCodeAt(0));loadAtlas('walls',new Blob([bytes],{type:'image/png'}),'Packaged wall atlas').catch(()=>{});}
-if(typeof Image!=='undefined')loadStageSprites();
+if(typeof Image!=='undefined'){loadStageSprites();loadHeroDirections();loadWizardSprites()}
 if(location.protocol.startsWith('http')){for(const [k,name] of Object.entries(files)){if(Object.hasOwn(stageSprites,k))continue;const img=new Image();img.onload=()=>{art[k]=img.src;render()};img.src='assets/'+name+'.png'}if(!globalThis.MOTA_PRIVATE_WALL_PNG)fetch('assets/walls.png').then(r=>r.ok?r.blob():null).then(b=>b&&!userLoaded.walls&&loadAtlas('walls',b,'assets/walls.png')).catch(()=>{});if(!globalThis.MOTA_BUILTIN_FLOOR_PNG)fetch('assets/floors.png').then(r=>r.ok?r.blob():null).then(b=>b&&!userLoaded.floors&&loadAtlas('floors',b,'assets/floors.png')).catch(()=>{})}
 if(globalThis.MOTA_ITEM_ATLASES){for(const family of Object.keys(itemAtlasSpecs))importItemBase64(family,globalThis.MOTA_ITEM_ATLASES[family])}
 if(location.protocol.startsWith('http')&&!globalThis.MOTA_ITEM_ATLASES){for(const family of Object.keys(itemAtlasSpecs))fetch('assets/'+family+'.png').then(r=>r.ok?r.blob():null).then(b=>b&&!userItemAtlas[family]&&loadItemAtlas(family,b,'assets/'+family+'.png')).catch(()=>{})}
